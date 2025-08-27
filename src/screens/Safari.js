@@ -87,19 +87,13 @@ function renderCardSkeleton() {
           activeOpacity={0.8}
         >
           <View style={styles.cardWrapper}>
-            {/* <SpecialOfferTag style={styles.ribbonTag} /> */}
+          
             <ImageBackground
               source={{ uri: item.main_image }}
               style={styles.cardImage}
               imageStyle={styles.imageStyle}
             >
-              <View style={styles.pill}>
-                <Image
-                  source={require('../assets/images/flag.png')}
-                  style={styles.flagIcon}
-                />
-                <Text style={styles.daysText}>{item.duration || 'N/A'}</Text>
-              </View>
+              
             </ImageBackground>
           </View>
           <View style={styles.cardContent}>

@@ -62,15 +62,17 @@ const renderDestinationCard = ({ item }) => (
 <TouchableOpacity
   style={styles.card}
   onPress={() => navigation.navigate('MaldivesPackages', { destinationId: item.id })}>
-  <ImageBackground source={{ uri: item.banner }} style={styles.cardImage} imageStyle={styles.imageStyle}>
+  <ImageBackground source={{ uri: item?.banner }} style={styles.cardImage} imageStyle={styles.imageStyle}>
     <View style={styles.contentContainer}>
-     <Text style={styles.titleText}>{item.name}</Text>
-     <View style={styles.infoBox}>
-      <FlagSVG width={14} height={14} style={styles.flagIcon} />
-      <Text style={styles.countText}>{item.total_packages}</Text>
-        <Text style={styles.subtitle}>Tours</Text>
-      </View>
-     <HeartSVG width={26} height={26} style={styles.heartIcon} />
+      <View>
+      <Text style={styles.titleText}>{item.name}</Text>
+        <View style={styles.infoBox}>
+          <FlagSVG width={14} height={14} style={styles.flagIcon} />
+          <Text style={styles.countText}>{item.total_packages}</Text>
+            <Text style={styles.subtitle}>Tours</Text>
+          </View>
+     </View>
+     <HeartSVG width={26} height={26}  />
     </View>
   </ImageBackground>
    </TouchableOpacity>
@@ -181,27 +183,25 @@ const styles = StyleSheet.create({
   customCardDescription: { color: colors.mediumGray, fontSize: 14, lineHeight: 20, textAlign: 'justify' },
   customScrollbarTrack: { width: 4, height: '100%', backgroundColor: '#f5f6fa', borderRadius: 4, marginLeft: 5 },
   customScrollbarThumb: { width: 4, backgroundColor: '#b88a3b', borderRadius: 4, position: 'absolute', left: 0 },
-  destinationScroll: { padding: 5, marginTop: 10 },
-  columnWrapper: { justifyContent: 'space-between', gap:15 },
-  card: {  width: imageWidth,
+  destinationScroll: { marginTop: 10 },
+  columnWrapper: {  justifyContent: 'space-between', gap:10 },
+  card: {  
+    width:((width - 45) / 2),
     height: 210,
     marginBottom: 15,
     borderRadius: 10,
     overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 8 },
+    backgroundColor:'lightgray'
+  },
   cardImage: { flex: 1, justifyContent: 'space-between', padding: 10 },
   imageStyle: { borderRadius: 10 },
-  contentContainer: { position: 'absolute', bottom: 8, left: 5 },
+  contentContainer: {width:"100%", flexDirection : "row", justifyContent : "space-between", alignItems: "flex-end", position: 'absolute', bottom: 8 ,left:10},
   titleText: { fontSize: 14, fontWeight: '700', backgroundColor: colors.white, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 15 },
   infoBox: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.white, borderRadius: 15, paddingHorizontal: 6, paddingVertical: 3, marginTop: 6 },
   flagIcon: { marginRight: 4 },
   countText: { color: colors.red, fontSize: 13, fontWeight: '600', marginRight: 4 },
   subtitle: { color: colors.black, fontSize: 13, fontWeight: '600' },
-  heartIcon: { position: 'absolute', left: 130, marginTop: 25 },
+  // heartIcon: { position: 'absolute', right: 0,  },
   bottomBar: { flexDirection: 'row', justifyContent: 'space-evenly', padding: 12, backgroundColor: colors.white, position: 'absolute', bottom: 0, left: 0, right: 0, borderTopWidth: 1, borderTopColor: colors.lightGray },
   blueButton: { flex: 1, backgroundColor: colors.blue, paddingVertical: 15, borderRadius: 8, alignItems: 'center', flexDirection: 'row', justifyContent: 'space-evenly', margin: 3 },
   buttonText: { color: colors.white, fontWeight: 'bold' },

@@ -255,15 +255,15 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   searchIcon: {
-    width: 20,
-    height: 20,
-    marginRight: 10,
+    width: 24,
+    height: 24,
+    marginRight: 2,
   },
   searchBar: {
     flex: 1,
-    fontSize: 14,
+    fontSize: 12,
     color: '#333',
-    paddingVertical: Platform.OS === 'android' ? 0 : 10,
+    paddingVertical: Platform.OS === 'android' ? 10 : 10,
   },
   searchButton: {
     backgroundColor: colors.black,

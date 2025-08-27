@@ -123,32 +123,28 @@ if(!isConnected){
     <View style={styles.safeArea}>
         
       <Header title="Top Reviews" showNotification navigation={navigation} />
+      <View style={{ paddingHorizontal: 15, paddingVertical: 10 }}>
       <FlatList
-        ListHeaderComponent={
-          <FlatList
-            data={youtubeVideos}
-            renderItem={renderVideoItem}
-            keyExtractor={(item) => String(item.id)}
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.videoListContent}
-            decelerationRate="fast"
-          />
-        }
-        data={visibleComments} 
-        renderItem={renderReviewItem}
+        data={youtubeVideos}
+        renderItem={renderVideoItem}
         keyExtractor={(item) => String(item.id)}
-        contentContainerStyle={styles.listContent}
-        showsVerticalScrollIndicator={false}
-        ListFooterComponent={
-          (
-            <>
-            {renderLoadMoreButton()}
-            
-          </>
-          )
-        }
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ paddingVertical: 10 }}
+        decelerationRate="fast"
       />
+    </View>
+
+    {/* Reviews Section - Scrollable */}
+    <FlatList
+      data={visibleComments}
+      renderItem={renderReviewItem}
+      keyExtractor={(item) => String(item.id)}
+      contentContainerStyle={{ paddingHorizontal: 15, paddingBottom: 80 }}
+      showsVerticalScrollIndicator={false}
+      ListFooterComponent={renderLoadMoreButton}
+    />
+
       <FooterTabs/>
      
     </View>
@@ -184,7 +180,7 @@ const styles = StyleSheet.create({
   reviewCard: {
     backgroundColor: colors.white,
     borderRadius: 8,
-    padding: 16,
+    padding: 12,
     marginBottom: 12,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -205,7 +201,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.lightGray,
   },
   name: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '600',
     color: colors.darkText,
   },

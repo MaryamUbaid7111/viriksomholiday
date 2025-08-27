@@ -79,13 +79,7 @@ export default function Specialoffer({ navigation }) {
               style={styles.cardImage}
               imageStyle={styles.imageStyle}
             >
-              <View style={styles.pill}>
-                <Image
-                  source={require('../assets/images/flag.png')}
-                  style={styles.flagIcon}
-                />
-                <Text style={styles.daysText}>{item.duration || 'N/A'}</Text>
-              </View>
+             
             </ImageBackground>
           </View>
           <View style={styles.cardContent}>

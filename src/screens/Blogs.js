@@ -65,7 +65,7 @@ if (loading || !allPosts) {
   const renderBlogItem = ({ item }) => (
     <TouchableOpacity
       key={item.id}
-      style={styles.card}
+      style={[styles.card]}
       onPress={() => navigation.navigate('TopComments', { postId: item.id })} >
       <View style={styles.blogCardOther}>
         <FastImage source={{ uri: item.banner }} style={styles.blogImagee} />
@@ -78,32 +78,6 @@ if (loading || !allPosts) {
     </TouchableOpacity>
   );
 
-  // const renderLoadMoreButton = () => {
-  //   if (hasMoreBlogs) {
-  //     return (
-  //       <TouchableOpacity onPress={handleLoadMore} style={styles.loadMoreButton}>
-  //         <Text style={styles.loadMoreButtonText}>Load More</Text>
-  //       </TouchableOpacity>
-  //     );
-  //   }
-  //   return null;
-  // };
-  
-  
-
-  // if (error) {
-  //   return (
-  //     <View style={styles.container}>
-  //       <Header title="Blogs" showNotification={true} navigation={navigation} />
-  //       <View style={styles.errorContainer}>
-  //         <Text style={styles.errorText}>Error loading blogs: {error}</Text>
-  //         <TouchableOpacity style={styles.retryButton} onPress={() => dispatch(fetchAllPosts())}>
-  //           <Text style={styles.retryButtonText}>Tap to Retry</Text>
-  //         </TouchableOpacity>
-  //       </View>
-  //     </View>
-  //   );
-  // }
 
   return (
     <>
@@ -130,7 +104,7 @@ if (loading || !allPosts) {
                 renderItem={({ item }) => (
                   <TouchableOpacity
                     key={item.id}
-                    style={styles.card}
+                    style={styles.cardTop}
                     onPress={() => navigation.navigate('TopComments', { postId: item.id })}
                   >
                     <View style={styles.topBlogCard}>
@@ -139,8 +113,8 @@ if (loading || !allPosts) {
                           <ForwardIcon style={styles.forwardIcon} />
                         </FastImage>
                       </View>
-                      <Text style={styles.topBlogTitle} numberOfLines={2}>{item.title}</Text>
-                      <Text style={styles.blogMetaP}>{item.publish_date} | Latest Blog</Text>
+                      <Text style={[styles.topBlogTitle,{paddingHorizontal:10}]} numberOfLines={2}>{item.title}</Text>
+                      <Text style={[styles.blogMetaP,{paddingHorizontal:10}]}>{item.publish_date} | Latest Blog</Text>
                     </View>
                   </TouchableOpacity>
                 )}
@@ -150,7 +124,7 @@ if (loading || !allPosts) {
               <Image style={styles.locationIcon} source={require('../assets/images/LocationIcon.png')} />
               <Text style={styles.sectionTitle}> Virikson Holidays Blogs</Text>
             </View>
-            <View style={{ paddingVertical: 3, paddingHorizontal: 8 }}>
+            <View style={{ alignContent:"center",padding:10}}>
               <FlatList
                 data={displayedOtherBlogs}
                 keyExtractor={(item) => item.id.toString()}
@@ -168,6 +142,7 @@ if (loading || !allPosts) {
                 scrollEnabled={false} 
               />
             </View>
+            <View style={{height:100}}/>
           </ScrollView>
           <FooterTabs/>
         </>
@@ -180,7 +155,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.white,
-    paddingBottom: 80
+    paddingBottom: 120
   },
   noInternetView: {
  flex: 1, 
@@ -212,6 +187,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     marginTop: 20,
     paddingHorizontal: 8,
+   
   },
   sectionTitle: {
     fontSize: 16,
@@ -222,8 +198,13 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.gray,
   },
-  card: {
+  cardTop: {
     marginRight: 8,
+  },
+  card:{
+    textAlign:"center",
+    marginLeft:1,
+    width:'99%'
   },
    topBlogCard: {
     width: width * 0.8,
@@ -231,13 +212,7 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     paddingBottom: 30,
     height: 255,
-    // iOS Shadow
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 6,
-    // Android Shadow
-    elevation: 8,
+    elevation: 2,
   },
   imageWrapper: {
     height: 180,
@@ -253,26 +228,27 @@ const styles = StyleSheet.create({
   },
   forwardIcon: {
     margin: 10,
+    top:0,
+    position:"absolute"
   },
   topBlogTitle: {
     fontSize: 13,
     fontWeight: '500',
-    marginTop: 8,
+    marginTop: 2,
     color: colors.black,
-    paddingHorizontal: 5,
     lineHeight: 18,
     minHeight: 36,
   },
   blogMetaP: {
     fontSize: 10,
     color: colors.gray,
-    marginTop: 3,
-    paddingHorizontal: 5,
+    marginTop: 1,
+    paddingHorizontal: 2,
   },
   blogMetaV: {
     fontSize: 10,
     color: colors.gray,
-    marginTop: 3,
+    marginTop: 1,
   },
   description: {
     fontSize: 13,
@@ -286,16 +262,13 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     marginVertical: 8,
     padding: 4,
-    // iOS Shadow
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
     shadowRadius: 4,
-    // Android Shadow
     elevation: 3,
+     height: 125,
   },
   blogImagee: {
-    width: 100,
+    marginTop:2,
+    width: 130,
     height: 110,
     borderRadius: 10,
   },

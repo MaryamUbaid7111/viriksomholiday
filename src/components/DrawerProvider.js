@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { fetchStaticData, selectStaticData } from '../redux/slices/StaticSlice';
 import { selectAllDestinations, selectCountryDestinations } from '../redux/slices/destinationsSlice';
 import { useNavigation, useRoute } from '@react-navigation/native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 // Drawer assets
 import InstagramIcon from '../assets/images/insta.png';
 import FacebookIcon from '../assets/images/fb.png';
@@ -261,6 +262,7 @@ const renderDrawerItem = useCallback(() => {
         overlayStyle={{ backgroundColor: "rgba(0,0,0,0.5)" }}
         renderDrawerContent={renderDrawerItem}
       >
+        
         {children}
       </Drawer>
     </DrawerContext.Provider>

@@ -5,7 +5,7 @@ import {
   StyleSheet,
   ScrollView,
   SafeAreaView,
-  Dimensions,
+  Dimensions,Image
 } from 'react-native';
 import { useSelector } from 'react-redux';
 import {
@@ -65,13 +65,18 @@ const [isConnected, setIsConnected] = useState(true);
       <>
       <Header title={privacyPolicyPage?.name || 'Privacy Policy'} showNotification={true} navigation={navigation} />
       <ScrollView style={{ paddingHorizontal: 10,marginTop:10 }}>
-        {privacyPolicyPage?.banner ? (
-          <FastImage
-            source={{ uri: privacyPolicyPage.banner }}
-            style={styles.banner}
-            resizeMode={FastImage.resizeMode.cover}
-          />
-        ) : null}
+        {/* {privacyPolicyPage?.banner ? ( */}
+          
+       
+ {privacyPolicyPage?.banner && (
+        <View    style={styles.banner}>
+            <Image source={{ uri: privacyPolicyPage.banner }} style={{height:"100%", width:"100%", objectFit:"fill"}} />
+        
+        </View>
+       
+         )}
+
+
         <View style={styles.container}>
           {privacyPolicyPage ? (
             <>
@@ -111,13 +116,14 @@ noInternetView: {
 
 
   banner: {
-    width: '100%', 
-    height: 180,
-    borderRadius: 12,
-    marginBottom: 16,
-    alignSelf: 'center',
-    objectFit:'fill'
-  },
+        overflow:"hidden",
+        width: (width - 20),
+        height: 180,
+        borderRadius: 10,
+        marginBottom: 16,
+        alignSelf: 'center',
+        marginTop:10,
+    },
   container: {
     paddingBottom: 20, 
     marginTop:10

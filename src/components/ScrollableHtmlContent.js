@@ -23,7 +23,7 @@ const ScrollableHtmlContent = ({ htmlContent, tagsStyles }) => {
     },
     h1: { fontSize: 14, fontWeight: 'bold', color: 'black' },
     h2: { fontSize: 18, fontWeight: 'bold', color: 'black' },
-    strong: { fontWeight: 'bold', color: 'darkblue' },
+    strong: { fontWeight: 'bold', color: '#0069CA' },
     em: { fontStyle: 'italic' },
     ul: { marginBottom: 5 },
     ol: { marginBottom: 5 },

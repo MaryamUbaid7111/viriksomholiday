@@ -303,9 +303,28 @@ const renderFamousPlacesItem = ({ item }) => {
         
      <CountryContent destination={destination} />
 
-     {destination?.things_todos ? (
-     <FamousFoodCarousel title={`<h2 style="text-align: center;">📍Things To Do in ${destination?.name || ''}</h2>`} data={destination?.things_todos} />
-     ):''}
+   {destination?.things_todos ? (
+<>
+  <View style={{padding:10,marginTop:10}}>
+    <ImageBackground
+    source={require('../assets/images/maldivesone.png')} // Replace with your background image URL
+    style={styles.bgContainer}
+    // imageStyle={styles.bgImage} // optional: for rounded corners, etc.
+  />
+  
+
+
+    {/* Carousel */}
+   <FamousFoodCarousel 
+      title="" // leave empty because we already show heading above
+      data={destination?.things_todos} 
+    />
+  </View>
+</>
+  
+) : null} 
+
+
    
      {destination?.places ? (
       <>
@@ -344,10 +363,31 @@ const renderFamousPlacesItem = ({ item }) => {
             />
       </>
      ): ''}
+
+
+
+
         {/* Horizontal Image Foodsa Slider Section - Things To Do */}
-   {destination?.foods ? (
-        <FamousFoodCarousel title={destination?.delicious_food_content} data={destination?.foods} />
-   ):''}
+
+       {destination?.foods ? (
+<>
+<View style={{ padding: 0, marginBottom: 50, position: "relative" }}>
+  <ImageBackground
+    source={require("../assets/images/maldivesone.png")}
+    style={styles.bgContainerBottom}
+    resizeMode="cover"
+  />
+
+  {/* Your content here */}
+  <FamousFoodCarousel 
+    title={destination?.delicious_food_content}
+    data={destination?.foods}
+  />
+</View>
+</>
+  
+) : null} 
+ 
    {destination?.things_todo_content ? (
         <View style={styles.sectionWithSearchMarginSafari}>
             <ScrollableHtmlContent  htmlContent={destination?.things_todo_content } />
@@ -370,6 +410,39 @@ const styles = StyleSheet.create({
   },
   sectionWithSearchMarginSafari: {
     paddingVertical: 20, 
+  },
+  bgContainer: {
+    position:"absolute",
+    width: width,
+    opacity:0.6,
+    height: 240,
+    objectFit: "cover",
+    borderRadius: 12,
+    overflow: 'hidden',
+    backgroundColor: '#eee', // fallback color
+  },
+ bgContainerBottom: {
+  position: "absolute",
+   height: 240,
+  left: 0,
+  right: 0,
+  bottom: -50,      
+  width: width,
+  opacity: 0.6,
+  borderBottomLeftRadius: 12,
+  borderBottomRightRadius: 12,
+  overflow: "hidden",
+},
+  bgImage: {
+    resizeMode: 'cover',
+    opacity: 0.3, // optional: dim background
+  },
+  heading: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#fff',
+    textAlign: 'center',
+    marginBottom: 15,
   },
   sliderContainer: {
     width: '100%',

@@ -325,7 +325,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
-    marginBottom: 70,
+    marginBottom: 40,
   },
   headingtop: {
     flexDirection: 'row',

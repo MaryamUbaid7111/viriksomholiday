@@ -8,9 +8,33 @@ import Header from '../components/Header';
 import NetInfo from '@react-native-community/netinfo';
 import NoInternetMessage from '../components/NoInternetMessage';
 import FooterTabs from '../components/FooterTabs';
-const airportOptions = ['Lahore', 'Karachi', 'Islamabad', 'Multan', 'Peshawar'];
+import DropDownPicker from 'react-native-dropdown-picker';
 const priceOptions = ['£ 3000.00/pp', '£ 5000.00/pp', '£ 7000.00/pp', '£ 10000.00/pp']; 
+const airportOptions = [
+  'Any London',
+  'London Heathrow',
+  'London Gatwick',
+  'London Stansted',
+  'Birmingham',
+  'East Midlands',
+  'Manchester',
+  'Liverpool',
+  'Newcastle',
+  'Glasgow',
+  'Edinburgh',
+  'Aberdeen',
+  'Dublin',
+  'Belfast',
+  'Cardiff',
+];
+
 const SubmitEnquiry = ({ navigation }) => {
+   const [airportOpen, setAirportOpen] = useState(false);
+  const [airportValue, setAirportValue] = useState(null);
+  const [airportItems, setAirportItems] = useState(
+    airportOptions.map(a => ({ label: a, value: a }))
+  );
+  const [errors, setErrors] = useState({});
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -22,6 +46,7 @@ const SubmitEnquiry = ({ navigation }) => {
   const [departureDate, setDepartureDate] = useState('');
   const [showDeparturePicker, setShowDeparturePicker] = useState(false);
   const [showAirportDropdown, setShowAirportDropdown] = useState(false);
+  
   const [selectedAirport, setSelectedAirport] = useState('');
   const [showPriceDropdown, setShowPriceDropdown] = useState(false);
   const [selectedPrice, setSelectedPrice] = useState(''); 
@@ -32,6 +57,11 @@ const SubmitEnquiry = ({ navigation }) => {
   const formatDate = (date) => {
     const d = new Date(date);
     return `${d.getDate().toString().padStart(2, '0')}/${(d.getMonth() + 1).toString().padStart(2, '0')}/${d.getFullYear()}`;
+  };
+   const handleAirportSelect = (airport) => {
+    setSelectedAirport(airport);
+    handleInputChange('selectedAirport', airport);
+    setShowAirportDropdown(false);
   };
   const convertToISO = (dateStr) => {
     if (!dateStr) return ''; 
@@ -181,7 +211,7 @@ const SubmitEnquiry = ({ navigation }) => {
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         <Text style={[styles.label]}>Full Name</Text>
         <TextInput
-          style={styles.input}
+         style={styles.formField}
           placeholder="First Name And Last Name Here"
           value={fullName}
           placeholderTextColor={'gray'}
@@ -190,7 +220,7 @@ const SubmitEnquiry = ({ navigation }) => {
         {formErrors.fullName && <Text style={{ color: 'red', fontSize: 12 }}>{formErrors.fullName}</Text>}
         <Text style={styles.label}>Email Address</Text>
         <TextInput
-          style={styles.input}
+         style={styles.formField}
           placeholder="Enter Email Address Here"
           keyboardType="email-address"
           value={email}
@@ -200,7 +230,7 @@ const SubmitEnquiry = ({ navigation }) => {
         {formErrors.email && <Text style={{ color: 'red', fontSize: 12 }}>{formErrors.email}</Text>}
         <Text style={styles.label}>Phone Number</Text>
         <TextInput
-          style={styles.input}
+         style={styles.formField}
           placeholder="Your Phone Number Here"
           keyboardType="phone-pad"
            placeholderTextColor={'gray'}
@@ -208,21 +238,39 @@ const SubmitEnquiry = ({ navigation }) => {
           onChangeText={(text) => handleInputChange('phone', text)}
         />
         {formErrors.phone && <Text style={{ color: 'red', fontSize: 12 }}>{formErrors.phone}</Text>}
-        <Text style={styles.label}>Which airport would you like to fly from?</Text>
-        <View style={styles.dropdownContainer}>
-          <TextInput
-            style={styles.dropdownInputField}
-            placeholder="Airport"
-         
-             placeholderTextColor={'gray'}
-            value={selectedAirport}
-          
-         onChangeText={(text) => handleInputChange('selectedAirport', text)}
-          />
-          </View>
-       
-   {formErrors.selectedAirport && <Text style={{ color: 'red', fontSize: 12 }}>{formErrors.selectedAirport}</Text>}
-   <View style={styles.row}>
+      <Text style={styles.label}>Which airport would you like to fly from?</Text>
+<DropDownPicker
+  open={airportOpen}
+  value={airportValue}
+  items={airportItems}
+  setOpen={setAirportOpen}
+  setValue={(callback) => {
+    const value = callback(airportValue);
+    setAirportValue(value);
+    setSelectedAirport(value);
+    // Correctly update the formErrors state to remove the airport error
+    setFormErrors(prevFormErrors => ({ ...prevFormErrors, selectedAirport: undefined }));
+  }}
+  setItems={setAirportItems}
+  placeholder="Select Airport"
+  style={{
+    ...styles.input,
+    height: 42,
+    borderWidth: 0,
+    borderColor: 'transparent',
+  }}
+  dropDownContainerStyle={[styles.dropdownList, { borderWidth: 0 }]}
+  placeholderStyle={styles.placeholderText}
+  listMode="SCROLLVIEW"
+  maxHeight={200}
+  ArrowDownIconComponent={() => (
+    <Image
+      source={require('../assets/images/downarrow.png')}
+      style={{ width: 14, height: 14, tintColor: '#A0A0A0' }}
+    />
+  )}
+/>
+{formErrors.selectedAirport && <Text style={{ color: 'red', fontSize: 12, marginTop: 6 }}>{formErrors.selectedAirport}</Text>}  <View style={styles.row}>
   {/* Departure Date */}
   <View style={{ flex: 1, marginRight: 10 }}>
     <Text style={styles.label}>Departure Date</Text>
@@ -349,6 +397,36 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
+  formField: {
+    width: '100%',
+    height: 42,
+    borderRadius: 4,
+    paddingHorizontal: 10,
+    backgroundColor: '#F6F6F6',
+    fontSize: 12,
+    color: '#333',
+  },
+   dropdownScrollView: {
+    maxHeight: 200, 
+    flexGrow: 0,// This is the key to making it scrollable
+  },
+    
+  placeholderText: {
+  color: 'gray',              // 👈 same placeholder color
+  fontSize: 12,               // 👈 same font size
+},
+    input: {
+    width: '100%',
+    height: 42,
+    borderRadius: 4,
+    paddingHorizontal: 10,
+    backgroundColor: '#F6F6F6',
+    fontSize: 12,
+    color: '#333',
+  },
+  dropdownIcon:{
+    height:16,width:16
+  },
   modalView: {
     margin: 20,
     backgroundColor: 'white',
@@ -397,18 +475,20 @@ const styles = StyleSheet.create({
     width: '50%',
     resizeMode: 'contain'
   },
-  dropdownListFixed: {
-    position: 'absolute',
-    top: 50,
-    left: 0,
-    width: '100%',
-    backgroundColor: '#fff',
-    borderRadius: 4,
-    borderWidth: 1,
-    borderColor: '#ccc',
-    zIndex: 1000,
-    elevation: 5,
-  },
+ dropdownListFixed: {
+  position: 'absolute',
+  top: 50, 
+  left: 0,
+  width: '100%',
+  backgroundColor: '#fff',
+  borderRadius: 4,
+  borderWidth: 1,
+  borderColor: '#ccc',
+  zIndex: 2000,
+  elevation: 5,
+  maxHeight: 200, 
+},
+
   scrollViewContent: {
     padding: 10,
     paddingBottom: 70,
@@ -433,15 +513,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     marginTop: 15,
   },
-  input: {
-    width: '100%',
-    height: 42,
-    borderRadius: 4,
-    paddingHorizontal: 10,
-    backgroundColor: '#F6F6F6',
-    fontSize: 12,
-    color: '#333',
-  },
+  
   dateInputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -456,7 +528,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
     height: '100%',
     paddingHorizontal: 0,
-    fontSize: 14,
+    fontSize: 12,
     color: '#333',
   },
   calendarIcon: {
@@ -482,11 +554,10 @@ const styles = StyleSheet.create({
   },
   dropdownInputField: {
     flex: 1,
-    backgroundColor: 'transparent',
-  
-   
-    fontSize: 14,
-    color: 'red',
+ backgroundColor: '#F6F6F6',
+    fontSize: 12,
+    color: '#333',
+
   },
  
   buttonContainer: {
@@ -522,6 +593,7 @@ const styles = StyleSheet.create({
     marginTop: -10,
     marginBottom: 10,
     zIndex: 1000,
+     
     elevation: 5,
   },
   dropdownItem: {

@@ -1,5 +1,5 @@
 import React, { useEffect ,useState} from 'react';
-import { View, Text, StyleSheet, ScrollView, SafeAreaView, Dimensions,} from 'react-native';
+import { View, Text, StyleSheet, ScrollView, SafeAreaView, Dimensions,Image} from 'react-native';
 import {  useSelector } from 'react-redux';
 import {selectFilteredPage
 } from '../redux/slices/pagesSlice';
@@ -65,11 +65,11 @@ const TermAndConditions = ({ navigation }) => {
  <Header title={termsAndConditionsPage?.name || 'Term & Conditions'} showNotification={true} navigation={navigation} />
   <ScrollView>
       {termsAndConditionsPage?.banner && (
-       <FastImage
-        source={{ uri: termsAndConditionsPage.banner }}
-       style={styles.banner}
-       resizeMode={FastImage.resizeMode.cover}
-         />
+        <View    style={styles.banner}>
+            <Image source={{ uri: termsAndConditionsPage.banner }} style={{height:"100%", width:"100%", objectFit:"fill"}} />
+        
+        </View>
+       
          )}
      <View style={styles.container}>
    {termsAndConditionsPage ? (
@@ -106,13 +106,13 @@ const styles = StyleSheet.create({
         paddingBottom:80
     },
     banner: {
+        overflow:"hidden",
         width: (width - 20),
         height: 180,
-        borderRadius: 12,
+        borderRadius: 10,
         marginBottom: 16,
         alignSelf: 'center',
         marginTop:10,
-        objectFit:"fill"
     },
     container: {
         padding: 20,

@@ -170,6 +170,6 @@ const styles = StyleSheet.create({
     marginTop: 10,
     fontSize: 13,
     lineHeight: 20,
-    color: colors.textLight,
+    color: '#888888',
   },
 });

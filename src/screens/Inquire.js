@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import {  View,  TextInput,  StyleSheet,  ScrollView,  Text,  SafeAreaView,  TouchableOpacity,  Image,  Platform,  Modal,   KeyboardAvoidingView,} from 'react-native';
@@ -9,8 +8,31 @@ import { useDispatch, useSelector } from 'react-redux';
 import { submitEnquiryForm, clearFormSubmission } from '../redux/slices/formSubmissionSlice';
 import NetInfo from '@react-native-community/netinfo';
 import NoInternetMessage from '../components/NoInternetMessage';
+import DropDownPicker from 'react-native-dropdown-picker';
 import FooterTabs from '../components/FooterTabs';
+ const airportOptions =  [
+  'Any London',
+  'London Heathrow',
+  'London Gatwick',
+  'London Stansted',
+  'Birmingham',
+  'East Midlands',
+  'Manchester',
+  'Liverpool',
+  'Newcastle',
+  'Glasgow',
+  'Edinburgh',
+  'Aberdeen',
+  'Dublin',
+  'Belfast',
+  'Cardiff',
+];
 const Inquire = ({ navigation }) => {
+  const [airportOpen, setAirportOpen] = useState(false);
+const [airportValue, setAirportValue] = useState(null);
+const [airportItems, setAirportItems] = useState(
+  airportOptions.map(a => ({ label: a, value: a }))
+);
   const [firstname, setFirstname] = useState('');
   const [lastname, setLastname] = useState('');
   const [email, setEmail] = useState('');
@@ -36,7 +58,7 @@ const Inquire = ({ navigation }) => {
   const [modalTitle, setModalTitle] = useState('');
   const dispatch = useDispatch();
   const { loading, error, response } = useSelector(state => state.formSubmission);
-  const airportOptions = ['Lahore', 'Karachi', 'Islamabad', 'Multan', 'Peshawar'];
+ 
   const childOptions = ['0', '1', '2', '3', '4', '5'];
   const adultOptions = ['1', '2', '3', '4', '5', '6'];
   const priceOptions = ['£ 3000.00/pp', '£ 5000.00/pp', '£ 7000.00/pp', '£ 10000.00/pp'];
@@ -260,8 +282,8 @@ const Inquire = ({ navigation }) => {
           onChangeText={text => { setPreferredAirline(text); setErrors(errors => ({ ...errors, preferredAirline: undefined })); }}
         />
         {errors.preferredAirline && <Text style={styles.errorText}>{errors.preferredAirline}</Text>}
-        <Text style={styles.label}>Which airport would you like to fly from?</Text>
-        <TouchableOpacity onPress={() => setShowAirportDropdown(!showAirportDropdown)}>
+      
+        {/* <TouchableOpacity onPress={() => setShowAirportDropdown(!showAirportDropdown)}>
         <View style={styles.dropdownContainer}>
           <TextInput
             style={styles.dropdownInputField}
@@ -288,8 +310,39 @@ const Inquire = ({ navigation }) => {
               </TouchableOpacity>
             ))}
           </View>
-        )}
-        {errors.selectedAirport && <Text style={styles.errorText}>{errors.selectedAirport}</Text>}
+        )} */}
+        <Text style={styles.label}>Which airport would you like to fly from?</Text>
+<DropDownPicker
+  open={airportOpen}
+  value={airportValue}
+  items={airportItems}
+  setOpen={setAirportOpen}
+  setValue={(callback) => {
+  const value = callback(airportValue);
+  setAirportValue(value);
+  setSelectedAirport(value);
+  setErrors(errors => ({ ...errors, selectedAirport: undefined }));
+}}
+  setItems={setAirportItems}
+  placeholder="Select Airport"
+  style={{
+    ...styles.input, 
+    height: 42,
+    borderWidth: 0,
+    borderColor: 'transparent',
+  }}
+  dropDownContainerStyle={[styles.dropdownList, { borderWidth: 0 }]}
+  placeholderStyle={styles.placeholderText}
+  listMode="SCROLLVIEW"
+  maxHeight={200}
+  ArrowDownIconComponent={() => (
+    <Image
+      source={require('../assets/images/downarrow.png')}
+      style={{ width: 14, height: 14, tintColor: '#A0A0A0' }}
+    />
+  )}
+/>
+        {errors.selectedAirport && <Text style={[styles.errorText,{marginTop:6}]}>{errors.selectedAirport}</Text>}
         <View style={styles.row}>
          <View style={[styles.dropdownWrapper]}>
          <Text style={styles.label}>No of Child</Text>
@@ -299,16 +352,17 @@ const Inquire = ({ navigation }) => {
           }}>
           <View style={styles.dropdownContainer}>
                
-              <TextInput
-                style={styles.dropdownInputField}
-                placeholder="Age 0–11"
-                placeholderTextColor="#A0A0A0"
-                value={selectedChild}
-                editable={false}
-              />
-            
-                <Image source={require('../assets/images/downarrow.png')} style={styles.calendarIcon} />
-            
+      <TextInput
+       style={[
+      styles.dropdownInputField,
+      selectedChild === '0' ? styles.dropdownTextPlaceholder : styles.dropdownTextSelected
+      ]}
+       placeholder="Age 0–11"
+       placeholderTextColor="#A0A0A0"
+       value={selectedChild}
+       editable={false}
+       />
+      <Image source={require('../assets/images/downarrow.png')} style={styles.calendarIcon} /> 
            </View>  </TouchableOpacity>
            {showChildDropdown && (
               <View style={styles.dropdownListFixed}>
@@ -334,8 +388,11 @@ const Inquire = ({ navigation }) => {
            setShowChildDropdown(false);
            }}>
             <View style={styles.dropdownContainer}>
-              <TextInput
-                style={styles.dropdownInputField}
+      <TextInput
+       style={[
+      styles.dropdownInputField,
+      selectedAdult === '1' ? styles.dropdownTextPlaceholder : styles.dropdownTextSelected
+    ]}
                 placeholder="Age +12"
                 placeholderTextColor="#A0A0A0"
                 value={selectedAdult}
@@ -481,6 +538,39 @@ const styles = StyleSheet.create({
   flex: 1,
   backgroundColor: '#fff',
   },
+  placeholderText: {
+  color: 'gray',              // 👈 same placeholder color
+  fontSize: 12,               // 👈 same font size
+},
+dropdownTextSelected: {
+  color: '#333',
+},
+dropdownTextPlaceholder: {
+  color: 'gray',
+},
+dropdownText: {
+  fontSize: 14,               // 👈 text size for selected value
+  color: '#000',              // 👈 text color
+},
+  dropdownInput: {
+  backgroundColor: '#F6F6F6',
+  borderRadius: 4,
+  height: 42,
+  borderColor: '#ccc',
+  borderWidth: 0,      // 👈 remove border
+  elevation: 0,      
+},
+
+dropdownList: {
+ backgroundColor: '#fff',
+  borderRadius: 4,
+  borderWidth: 0.1,       // keep border only for expanded list
+  borderColor: '#ccc',
+  marginTop: 2,
+  zIndex: 1000,
+  elevation: 5,
+},
+
   checkboxTextOne:{
     flexDirection: 'row',
      alignItems: 'flex-start',
@@ -626,7 +716,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
     height: '100%',
     paddingHorizontal: 0,
-    fontSize: 14,
+    fontSize: 12,
     color: '#333',
   },
   dropdownArrow: {
@@ -743,16 +833,16 @@ const styles = StyleSheet.create({
     color: '#C28D3E',
     fontWeight: 'bold',
   },
-  dropdownList: {
-    backgroundColor: '#fff',
-    borderRadius: 4,
-    borderWidth: 1,
-    borderColor: '#ccc',
-    marginTop: -10,
-    marginBottom: 10,
-    zIndex: 1000,
-    elevation: 5,
-  },
+  // dropdownList: {
+  //   backgroundColor: '#fff',
+  //   borderRadius: 4,
+  //   borderWidth: 1,
+  //   borderColor: '#ccc',
+  //   marginTop: -10,
+  //   marginBottom: 10,
+  //   zIndex: 1000,
+  //   elevation: 5,
+  // },
   dropdownItem: {
     paddingVertical: 10,
     paddingHorizontal: 15,

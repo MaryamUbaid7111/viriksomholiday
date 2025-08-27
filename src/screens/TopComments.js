@@ -161,10 +161,10 @@ const TopComments = ({ route, navigation }) => {
        style={styles.backbutton}>
        <BackIcon style={{ width: 20, height: 20 }} />
        </TouchableOpacity>
-  <FastImage
-    source={{ uri: singlePost.banner }}
-    style={styles.fullWidthImage}
-  />
+      <FastImage
+       source={{ uri: singlePost.banner }}
+      style={styles.fullWidthImage}
+    />
 </View>
      <View style={styles.mainContentArea}>
       <View style={styles.titleDateSection}>
@@ -182,6 +182,7 @@ const TopComments = ({ route, navigation }) => {
    h3: { color: colors.darkGray, fontWeight: 'bold', fontSize: 18, marginVertical: 8 },
    p: { color: colors.gray, fontSize: 14, lineHeight: 22 }, 
    a: { color: colors.primary, textDecorationLine: 'underline' },
+   img: {borderRadius:10, overflow: "hidden",  alignSelf:'center', marginVertical: 10}
   }}
           />
           <View style={styles.aboutAuthorContainer}>
@@ -331,7 +332,8 @@ const styles = StyleSheet.create({
   locationIcon: {
     width: 20,
     height: 20,
-    marginBottom: 20 
+    marginBottom: 20 ,
+
   },
   sectionTitle: {
     fontSize: 16,
