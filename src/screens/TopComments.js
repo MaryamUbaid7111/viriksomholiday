@@ -146,7 +146,10 @@ const { width } = Dimensions.get('window');
   }
 
     const handleModalClose = () => {
-      closeModalSafely(setModalVisible, hasShownModalRef, null, null);
+      setModalVisible(false);
+      hasShownModalRef.current = false; 
+      setFormResponse(null);
+      setFormError(null);
     };
   return (
   <View style={styles.safeArea}>
