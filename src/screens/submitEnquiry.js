@@ -9,6 +9,8 @@ import NetInfo from '@react-native-community/netinfo';
 import NoInternetMessage from '../components/NoInternetMessage';
 import FooterTabs from '../components/FooterTabs';
 import DropDownPicker from 'react-native-dropdown-picker';
+import GreenTick from '../assets/images/GreenTick.svg';
+import WhiteHomeModal from '../assets/images/WhiteHomeModal.svg';
 const priceOptions = ['£ 3000.00/pp', '£ 5000.00/pp', '£ 7000.00/pp', '£ 10000.00/pp']; 
 const airportOptions = [
   'Any London',
@@ -50,7 +52,7 @@ const SubmitEnquiry = ({ navigation }) => {
   const [selectedAirport, setSelectedAirport] = useState('');
   const [showPriceDropdown, setShowPriceDropdown] = useState(false);
   const [selectedPrice, setSelectedPrice] = useState(''); 
-  const [isModalVisible, setModalVisible] = useState(false);
+  const [isModalVisibleBeat, setModalVisibleBeat] = useState(false);
   const [modalMessage, setModalMessage] = useState('');
   const [modalTitle, setModalTitle] = useState('');
   const nameParts = fullName.trim().split(' ');
@@ -99,37 +101,45 @@ const SubmitEnquiry = ({ navigation }) => {
       break;
   }
 };
-   useEffect(() => {
-    if (response) {
-      setModalTitle('Success!');
-      setModalMessage('Your form has been submitted successfully.');
-      setModalVisible(true);
-      setFullName('');
-      setEmail('');
-      setPhone('');
-      setMessage('');
-      setPassengers('');
-      setSelectedAirport('');
-      setDepartureDate('');
-      setSelectedPrice('');
-      setFormErrors({});
-      const timer = setTimeout(() => {
-        setModalVisible(false);
-        dispatch(clearFormSubmission()); 
-      }, 3000); 
-      return () => clearTimeout(timer); 
-    } else if (error) {
-      setModalTitle('Error!');
-      setModalMessage(error || 'Something went wrong. Please try again.');
-      setModalVisible(true);
-      
-      const timer = setTimeout(() => {
-        setModalVisible(false);
-        dispatch(clearFormSubmission());
-      }, 3000); 
-      return () => clearTimeout(timer); 
-    }
-  }, [response, error, dispatch]);
+  useEffect(() => {
+  let timer;
+
+  if (response) {
+    setModalTitle('Success!');
+    setModalMessage('Your form has been submitted successfully.');
+    setModalVisibleBeat(true);
+
+    setFullName('');
+    setEmail('');
+    setPhone('');
+    setMessage('');
+    setPassengers('');
+    setSelectedAirport('');
+    setDepartureDate('');
+    setSelectedPrice('');
+    setFormErrors({});
+
+    timer = setTimeout(() => {
+      setModalVisibleBeat(false);
+      dispatch(clearFormSubmission());
+    }, 3000);
+  } else if (error) {
+    setModalTitle('Error!');
+    setModalMessage(error || 'Something went wrong. Please try again.');
+    setModalVisibleBeat(true);
+
+    timer = setTimeout(() => {
+      setModalVisibleBeat(false);
+      dispatch(clearFormSubmission());
+    }, 2000);
+  }
+
+  // Cleanup function to clear the timer if the component unmounts or dependencies change
+  return () => {
+    if (timer) clearTimeout(timer);
+  };
+}, [response, error, dispatch]);
+
  const handleSubmit = () => {
   const errors = {};
   if (!fullName.trim()) {
@@ -194,6 +204,10 @@ const SubmitEnquiry = ({ navigation }) => {
             unsubscribe();
         };
     }, []);
+      const handleModalClose = () => {
+        setModalVisibleBeat(false);
+        dispatch(clearFormSubmission());
+      };
   return (
     <View style={styles.container}>
       {!isConnected ? (
@@ -369,20 +383,44 @@ const SubmitEnquiry = ({ navigation }) => {
             </TouchableOpacity>
       </ScrollView>
       </KeyboardAvoidingView>
-       <Modal
-          animationType="fade"
-          transparent={true}
-          visible={isModalVisible}
-          onRequestClose={() => setModalVisible(false)}
-        >
-          <View style={styles.centeredView}>
-            <View style={styles.modalView}>
-              <Text style={[styles.modalTitle, { color: error ? 'red' : 'green' }]}>{modalTitle}</Text>
-              <Text style={styles.modalText}>{modalMessage}</Text>
-            
-            </View>
+       <SafeAreaView style={styles.ModalcontainerM}>
+      <Modal
+        animationType="fade"
+        transparent={true}
+        visible={isModalVisibleBeat}
+        onRequestClose={handleModalClose}
+      >
+        <View style={styles.centeredViewModal}>
+          <View style={styles.modalViewModal}>
+            {/* Icon */}
+            <GreenTick height={40} width={40} style={{ marginBottom: 20 }} />
+
+            {/* Title */}
+            <Text style={styles.titleTextModal}>Thank You!</Text>
+
+            {/* Description */}
+            <Text style={styles.descriptionTextModal}>
+              Your request has been submitted successfully. We'll contact you within{' '}
+              <Text style={styles.highlightText}>24 hours</Text>. For faster assistance, call{' '}
+              <Text style={styles.phoneNumber}>0203 745 5788</Text>.
+            </Text>
+
+            {/* Button */}
+                 <TouchableOpacity
+                style={styles.buttonModal}
+                onPress={() => {
+  setModalVisibleBeat(false); 
+  dispatch(clearFormSubmission());
+  navigation.navigate('HomeScreen'); // ✅ only here
+}}
+              >
+              <WhiteHomeModal height={16} width={16} style={{ marginRight: 8 }} />
+              <Text style={styles.buttonTextModal}>Back To Home</Text>
+            </TouchableOpacity>
           </View>
-        </Modal>
+        </View>
+      </Modal>
+    </SafeAreaView>
         </>
        )}
         <FooterTabs/>
@@ -391,6 +429,64 @@ const SubmitEnquiry = ({ navigation }) => {
 };
 
 const styles = StyleSheet.create({
+  
+   modalViewModal: {
+    width: '85%',
+    backgroundColor: 'white',
+    borderRadius: 12,
+    padding: 25,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.25,
+    shadowRadius: 5,
+    elevation: 5,
+  },
+ titleTextModal: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 15,
+    textAlign: 'center',
+  },
+  descriptionTextModal: {
+    fontSize: 16,
+    color: '#555',
+    textAlign: 'center',
+    lineHeight: 22,
+    marginBottom: 25,
+  },
+  highlightText: {
+    fontWeight: 'bold',
+    color: '#E6B26A',
+  },
+  phoneNumber: {
+    fontWeight: 'bold',
+    color: '#E6B26A',
+    textDecorationLine: 'underline',
+  },
+  buttonModal: {
+    flexDirection: 'row',
+    backgroundColor: '#C28D3E',
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 25,
+    alignItems: 'center',
+  },
+  buttonTextModal: {
+    color: 'white',
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
+
+
+
+  centeredViewModal: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0,0,0,0.5)', 
+  },
+
   centeredView: {
     flex: 1,
     justifyContent: 'center',

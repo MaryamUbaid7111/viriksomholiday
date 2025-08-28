@@ -541,12 +541,15 @@ const styles = StyleSheet.create({
         fontWeight: '600',
     },
     loadMoreButton: {
-        marginVertical: 20,
-        alignSelf: 'center',
-        paddingVertical: 10,
-        paddingHorizontal: 30,
         backgroundColor: colors.black,
-        borderRadius: 8,
+    paddingVertical: 12,
+    paddingHorizontal: 60,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+    marginVertical: 10,
+
     },
     loadMoreText: {
         color: colors.white,

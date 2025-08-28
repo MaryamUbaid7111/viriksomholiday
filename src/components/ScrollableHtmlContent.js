@@ -23,7 +23,7 @@ const ScrollableHtmlContent = ({ htmlContent, tagsStyles }) => {
     },
     h1: { fontSize: 14, fontWeight: 'bold', color: 'black' },
     h2: { fontSize: 18, fontWeight: 'bold', color: 'black' },
-    strong: { fontWeight: 'bold', color: '#0069CA' },
+    strong: { fontWeight: 'bold', color: 'black' },
     em: { fontStyle: 'italic' },
     ul: { marginBottom: 5 },
     ol: { marginBottom: 5 },
@@ -34,7 +34,7 @@ const ScrollableHtmlContent = ({ htmlContent, tagsStyles }) => {
       marginBottom: 3,
     },
     a: {
-      color: 'blue',
+      color: 'black',
       textDecorationLine: 'underline',
     }
   };
@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     height: 200, 
     alignSelf: 'center',
-    width: '100%',
+    width: '98%',
     padding: 10,
   },
   customScrollArea: {

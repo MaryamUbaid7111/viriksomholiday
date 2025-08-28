@@ -27,6 +27,7 @@
     "install": "^0.13.0",
     "react": "19.1.0",
     "react-native": "^0.80.0",
+    "react-native-app-intro-slider": "^4.0.4",
     "react-native-drawer-layout": "^4.1.12",
     "react-native-dropdown-picker": "^5.4.6",
     "react-native-fast-image": "^8.6.3",

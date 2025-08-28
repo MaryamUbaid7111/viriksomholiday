@@ -71,7 +71,8 @@ if (loading || !allPosts) {
         <FastImage source={{ uri: item.banner }} style={styles.blogImagee} />
         <View style={styles.blogInfo}>
           <Text style={styles.topBlogTitle}>{item.title}</Text>
-          <Text style={styles.blogMetaV}>{item.intro}</Text>
+          <Text style={styles.blogMetaV}  numberOfLines={4} ellipsizeMode="tail">{item.intro}</Text>
+
           <Text style={styles.blogMetaP}>{item.publish_date} | Latest Blog</Text>
         </View>
       </View>
@@ -204,7 +205,8 @@ const styles = StyleSheet.create({
   card:{
     textAlign:"center",
     marginLeft:1,
-    width:'99%'
+    width:'99%',
+    overflow:"hidden"
   },
    topBlogCard: {
     width: width * 0.8,
@@ -212,7 +214,7 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     paddingBottom: 30,
     height: 255,
-    elevation: 2,
+    
   },
   imageWrapper: {
     height: 180,
@@ -264,7 +266,7 @@ const styles = StyleSheet.create({
     padding: 4,
     shadowRadius: 4,
     elevation: 3,
-     height: 125,
+     height: 130,
   },
   blogImagee: {
     marginTop:2,
@@ -276,6 +278,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingLeft: 10,
     justifyContent: 'center',
+     flexShrink: 1,
   },
   blogTitleOther: {
     fontSize: 14,
@@ -295,13 +298,13 @@ const styles = StyleSheet.create({
   loadMoreButton: {
     backgroundColor: colors.black,
     paddingVertical: 12,
+    paddingHorizontal: 60,
     borderRadius: 8,
     alignItems: 'center',
-  justifyContent:"center",
-  alignSelf:"center",
-    marginTop: 20,
-    marginBottom: 80,
-    width:'50%'
+    justifyContent: 'center',
+    alignSelf: 'center',
+    marginVertical: 10,
+
   },
   loadMoreButtonText: {
     color: colors.white,

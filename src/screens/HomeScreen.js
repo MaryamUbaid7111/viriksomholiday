@@ -118,7 +118,7 @@ useEffect(() => {
              )}
                 </View>
              {/* Top Destinations Section */}
-  <View style={{ paddingHorizontal: 10 }}>
+  <View style={{ paddingHorizontal: 10,marginBottom:10 }}>
     <View style={styles.headingtopDestination}>
       <Text style={styles.sectionTitle}>Top Destinations</Text>
       <TouchableOpacity onPress={() => navigation.navigate('TopDestination')}>

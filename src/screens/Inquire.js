@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect ,useRef} from 'react';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import {  View,  TextInput,  StyleSheet,  ScrollView,  Text,  SafeAreaView,  TouchableOpacity,  Image,  Platform,  Modal,   KeyboardAvoidingView,} from 'react-native';
 import Plan from '../assets/images/plane.svg';
@@ -10,6 +10,9 @@ import NetInfo from '@react-native-community/netinfo';
 import NoInternetMessage from '../components/NoInternetMessage';
 import DropDownPicker from 'react-native-dropdown-picker';
 import FooterTabs from '../components/FooterTabs';
+import GreenTick from '../assets/images/GreenTick.svg';
+import WhiteHomeModal from '../assets/images/WhiteHomeModal.svg';
+ import CrossIcon from '../assets/images/CloseButton.svg'; // import your cross icon
  const airportOptions =  [
   'Any London',
   'London Heathrow',
@@ -27,7 +30,9 @@ import FooterTabs from '../components/FooterTabs';
   'Belfast',
   'Cardiff',
 ];
+
 const Inquire = ({ navigation }) => {
+  
   const [airportOpen, setAirportOpen] = useState(false);
 const [airportValue, setAirportValue] = useState(null);
 const [airportItems, setAirportItems] = useState(
@@ -53,25 +58,24 @@ const [airportItems, setAirportItems] = useState(
   const [showAdultDropdown, setShowAdultDropdown] = useState(false);
   const [showPriceDropdown, setShowPriceDropdown] = useState(false);
   const [errors, setErrors] = useState({});
-  const [isModalVisible, setModalVisible] = useState(false);
+  const [isModalVisibleInquire, setModalVisibleInquire] = useState(false);
   const [modalMessage, setModalMessage] = useState('');
   const [modalTitle, setModalTitle] = useState('');
   const dispatch = useDispatch();
   const { loading, error, response } = useSelector(state => state.formSubmission);
- 
   const childOptions = ['0', '1', '2', '3', '4', '5'];
   const adultOptions = ['1', '2', '3', '4', '5', '6'];
   const priceOptions = ['£ 3000.00/pp', '£ 5000.00/pp', '£ 7000.00/pp', '£ 10000.00/pp'];
   const handleModalClose = () => {
-    setModalVisible(false);
+    setModalVisibleInquire(false);
     dispatch(clearFormSubmission());
   };
+  
   useEffect(() => {
-    let timer;
     if (response) {
       setModalTitle('Success!');
       setModalMessage('Your quote request has been submitted successfully.');
-      setModalVisible(true);
+      setModalVisibleInquire(true);
       setFirstname('');
       setLastname('');
       setEmail('');
@@ -86,23 +90,16 @@ const [airportItems, setAirportItems] = useState(
       setComment('');
       setErrors({});
       setIsChecked(false);
-      timer = setTimeout(() => {
-        setModalVisible(false); 
-        dispatch(clearFormSubmission()); 
-      }, 2000); 
-
+    
     } else if (error) {
       setModalTitle('Error!');
       setModalMessage(error || 'Something went wrong. Please try again.');
-      setModalVisible(true);
+      setModalVisibleInquire(true);
        
        // Auto-close modal after 2 seconds on error as well
-      timer = setTimeout(() => {
-        setModalVisible(false); // Close the modal
-        dispatch(clearFormSubmission()); // Clear the Redux state
-      }, 2000);
+     
     }
-    return () => clearTimeout(timer);
+  
   }, [response, error,dispatch]); 
   const formatDate = (date) => {
     const d = new Date(date);
@@ -121,7 +118,10 @@ const [airportItems, setAirportItems] = useState(
     const newErrors = {};
     if (!firstname.trim()) newErrors.firstname = 'First name is required.';
     if (!lastname.trim()) newErrors.lastname = 'Last name is required.';
-    if (!email.trim()) newErrors.email = 'Email is required.';
+   if (!email.trim()) { newErrors.email = 'Email is required.';
+  } else if (!email.endsWith('@gmail.com')) {
+    newErrors.email = 'Only Gmail addresses are allowed.';
+  }
     if (!phone.trim()) newErrors.phone = 'Phone number is required.';
     if (!departureDate.trim()) newErrors.departureDate = 'Departure date is required.';
     if (!returnDate.trim()) newErrors.returnDate = 'Return date is required.';
@@ -150,6 +150,7 @@ const [airportItems, setAirportItems] = useState(
     };
     dispatch(submitEnquiryForm(payload));
   };
+  
   return (
   <SafeAreaView style={styles.container}>
     {!isConnected ? (
@@ -507,18 +508,45 @@ const [airportItems, setAirportItems] = useState(
             {loading ? 'Submitting...' : 'Submit Enquiry'}
           </Text>
         </TouchableOpacity>
-        <Modal
-          animationType="fade"
-          transparent={true}
-          visible={isModalVisible}
-          onRequestClose={handleModalClose} >
-          <View style={styles.centeredView}>
-            <View style={styles.modalView}>
-              <Text style={[styles.modalTitle, { color: error ? 'red' : 'green' }]}>{modalTitle}</Text>
-              <Text style={styles.modalText}>{modalMessage}</Text>
-            </View>
-          </View>
-        </Modal>
+
+<Modal
+  animationType="fade"
+  transparent={true}
+  visible={isModalVisibleInquire}
+  onRequestClose={handleModalClose}>
+  <View style={styles.centeredView}>
+    {/* ❌ Cross fixed top-right of screen */}
+    <TouchableOpacity
+      style={styles.closeIconWrapper}
+      onPress={handleModalClose}>
+      <CrossIcon height={28} width={28} />
+    </TouchableOpacity>
+    {/* Modal Box */}
+    <View style={styles.modalView}>
+      <GreenTick height={40} width={40} style={{ marginBottom: 20 }} />
+      <Text style={styles.titleTextModal}>{modalTitle || 'Thank You!'}</Text>
+      <Text style={styles.descriptionTextModal}>
+        {modalMessage ||
+          "Your request has been submitted successfully. We'll contact you within "}
+        <Text style={styles.highlightText}>24 hours</Text>. For faster assistance, call{' '}
+        <Text style={styles.phoneNumber}>0203 745 5788</Text>.
+      </Text>
+      <TouchableOpacity
+        style={styles.buttonModal}
+        onPress={() => {
+          setModalVisibleInquire(false);
+          dispatch(clearFormSubmission());
+          navigation.navigate('HomeScreen');
+        }}
+      >
+        <WhiteHomeModal height={16} width={16} style={{ marginRight: 8 }} />
+        <Text style={styles.buttonTextModal}>Back To Home</Text>
+      </TouchableOpacity>
+    </View>
+  </View>
+</Modal>
+
+
       </ScrollView>
       </KeyboardAvoidingView>
       <FooterTabs/>
@@ -529,6 +557,72 @@ const [airportItems, setAirportItems] = useState(
 };
 
 const styles = StyleSheet.create({
+   Modalcontainer: {
+    flex: 1,
+ backfaceVisibility:'hidden'
+  },
+  centeredView: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0,0,0,0.5)', 
+  },
+  closeIconWrapper: {
+  position: 'absolute',
+  top: 40,        // adjust for SafeArea (iOS notch etc.)
+  right: 20,
+  zIndex: 9999,   // keep it above modal
+  backgroundColor: 'rgba(0,0,0,0.6)',
+  padding: 8,
+  borderRadius: 20,
+},
+  modalView: {
+    width: '85%',
+    backgroundColor: 'white',
+    borderRadius: 12,
+    padding: 25,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.25,
+    shadowRadius: 5,
+    elevation: 5,
+  },
+  titleTextModal: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 15,
+    textAlign: 'center',
+  },
+  descriptionTextModal: {
+    fontSize: 16,
+    color: '#555',
+    textAlign: 'center',
+    lineHeight: 22,
+    marginBottom: 25,
+  },
+  highlightText: {
+    fontWeight: 'bold',
+    color: '#E6B26A',
+  },
+  phoneNumber: {
+    fontWeight: 'bold',
+    color: '#E6B26A',
+    textDecorationLine: 'underline',
+  },
+  buttonModal: {
+    flexDirection: 'row',
+    backgroundColor: '#C28D3E',
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 25,
+    alignItems: 'center',
+  },
+  buttonTextModal: {
+    color: 'white',
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
  borderparagraph:{
   backgroundColor: '#F4FBF9',
   padding: 15,
@@ -853,47 +947,7 @@ dropdownList: {
     fontSize: 14,
     color: '#333',
   },
-  centeredView: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-  },
-  modalView: {
-    margin: 20,
-    backgroundColor: 'white',
-    borderRadius: 10,
-    padding: 35,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5,
-  },
-  modalTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginBottom: 15,
-  },
-  modalText: {
-    marginBottom: 15,
-    textAlign: 'center',
-    fontSize: 16,
-    color: '#333',
-  },
-  button: {
-    borderRadius: 8,
-    padding: 10,
-    elevation: 2,
-  },
-  buttonClose: {
-    backgroundColor: colors.black,
-    width: 100,
-  },
+  
   textStyleButton: {
     color: 'white',
     fontWeight: 'bold',
@@ -906,3 +960,6 @@ dropdownList: {
   },
 });
 export default Inquire;
+
+
+

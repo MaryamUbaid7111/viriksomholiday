@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: 'center',
     flexDirection: 'row',
-    paddingHorizontal: 5,
+    paddingHorizontal: 22,
     justifyContent: 'space-evenly',
     margin: 3,
   },

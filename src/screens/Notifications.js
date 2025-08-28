@@ -157,7 +157,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     width:"96%",
     alignItems:"center",
-    alignSelf:"center"
+    alignSelf:"center",
+    marginTop:10,
+
   },
   tab: {
     paddingVertical: 10,
@@ -200,12 +202,12 @@ const styles = StyleSheet.create({
   emptyText: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: colors.mediumGray,
+    color: colors.black,
     marginBottom: 5,
   },
   emptySubText: {
     fontSize: 14,
-    color: colors.gray,
+    color: colors.black,
     textAlign: 'center',
   },
   notificationListContent: {

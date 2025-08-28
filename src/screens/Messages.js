@@ -6,6 +6,7 @@ import colors from '../constants/colors';
 import FooterTabs from '../components/FooterTabs';
 import NetInfo from '@react-native-community/netinfo';
 import NoInternetMessage from '../components/NoInternetMessage';
+import { ScrollView } from 'react-native-gesture-handler';
 const Messages = ({navigation}) => {
  const [isConnected, setIsConnected] = useState(true);
     useEffect(() => {
@@ -26,7 +27,7 @@ const Messages = ({navigation}) => {
       ) : (
         <>
         <Header title="Messages" showNotification={true} navigation={navigation} />
-           <WebView
+            <WebView
         source={{ uri: chatUrl }}
         startInLoadingState
         javaScriptEnabled
@@ -34,7 +35,9 @@ const Messages = ({navigation}) => {
         mixedContentMode="always"
         originWhitelist={['*']}
         style={styles.WebViewStyle}
-      />
+        scalesPageToFit={true}
+        nestedScrollEnabled={true}
+      />    
       <FooterTabs/>
        </>
        )}
@@ -44,6 +47,10 @@ const Messages = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    paddingBottom:75
+  },
+  WebViewStyle:{
+    flex:1
   }
 });
 export default Messages;

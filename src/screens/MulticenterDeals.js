@@ -291,10 +291,14 @@ const styles = StyleSheet.create({
   },
   loadMoreBtn: {
     backgroundColor: colors.black,
+    paddingVertical: 12,
     paddingHorizontal: 60,
-    paddingVertical: 10,
-    borderRadius: 6,
-    marginTop: 10,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+    marginVertical: 10,
+
   },
   loadMoreText: {
     color: colors.white,

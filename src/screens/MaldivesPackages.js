@@ -32,6 +32,7 @@ import {  getResponsiveDimensions } from '../constants/sliderConfig';
 import Slider from '../components/Slider';
 import QuoteFooter from '../components/QuoteFooter';
 import FamousFoodCarousel from '../components/FamousFoodCarousel';
+import FamousPlacesSlider from '../components/FamousPlacesSlider';
 import CountryContent from '../components/CountryContent';
 const { width } = Dimensions.get('window');
 const thingsToDoConfig = getResponsiveDimensions('THINGS_TO_DO');
@@ -80,7 +81,7 @@ export default function MaldivesPackages({ navigation, route }) {
     
     p: {
       fontSize: 14,
-      color: '',
+      color: 'gray',
       marginBottom: 0,
       paddingBottom: 0,
       textAlign:'center'
@@ -152,10 +153,9 @@ const renderFamousPlacesItem = ({ item }) => {
   const toggleExpand = (id) => {
     setExpandedItems((prev) => ({
       ...prev,
-      [id]: !prev[id], // toggle only clicked card
+      [id]: !prev[id],
     }));
   };
-
   return (
     <View style={styles.cardPlaces}>
       <Image
@@ -165,10 +165,13 @@ const renderFamousPlacesItem = ({ item }) => {
       <View style={styles.textContainer}>
         <Text style={styles.title}>{item.title}</Text>
 
-        <RenderHTML
-          contentWidth={width - 40}
-          source={{ html: isExpanded ? item.details || '' : shortHtml }}
-        />
+       <RenderHTML
+  contentWidth={width - 40}
+  source={{ html: isExpanded ? item.details || '' : shortHtml }}
+  tagsStyles={{
+    body: { color: 'gray' }, // sets all text inside the HTML to gray
+  }}
+/>
 
         {/* {plainText.length > 200 && (
           <TouchableOpacity onPress={() => toggleExpand(item.id)}>
@@ -184,21 +187,19 @@ const renderFamousPlacesItem = ({ item }) => {
 
  return (
   <View style={styles.container}>
-       {!isConnected ? (
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-          <NoInternetMessage />
-        </View>
-      ) : (
-        <>
-        {console.log(destination, "destination")
-        }
-    <Header title={`${destination?.name || ''} Packages`} showNotification={true} navigation={navigation} />
-      <ScrollView
-        contentContainerStyle={styles.scrollContainer}
-        showsVerticalScrollIndicator={false}>
-        {destination ? (destination?.sliders.length > 0 ? (<Slider images={destination.sliders} />) : '')
-        :(
-           <SkeletonPlaceholder>
+    {!isConnected ? (
+   <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+         <NoInternetMessage />
+   </View>
+   ) : (
+   <>
+ <Header title={`${destination?.name || ''} Packages`} showNotification={true} navigation={navigation} />
+   <ScrollView
+   contentContainerStyle={styles.scrollContainer}
+   showsVerticalScrollIndicator={false}>
+   {destination ? (destination?.sliders.length > 0 ? (<Slider images={destination.sliders} />) : '')
+  :(
+   <SkeletonPlaceholder>
             <SkeletonPlaceholder.Item
               width={width - 20}
               height={180}
@@ -206,12 +207,12 @@ const renderFamousPlacesItem = ({ item }) => {
               marginVertical={20}
               alignSelf="center"
             />
-        </SkeletonPlaceholder>
-        )}
-        {destination ? ((destination?.top_head || destination?.top_desc) ? (
-          <ScrollableHtmlContent htmlContent={destination?.top_head + destination?.top_desc} /> 
-        ):''):(
-           <SkeletonPlaceholder>
+  </SkeletonPlaceholder>
+    )}
+  {destination ? ((destination?.top_head || destination?.top_desc) ? (
+   <ScrollableHtmlContent htmlContent={destination?.top_head + destination?.top_desc} /> 
+    ):''):(
+    <SkeletonPlaceholder>
             <SkeletonPlaceholder.Item
               width={width * 0.6}
               height={30}
@@ -226,38 +227,39 @@ const renderFamousPlacesItem = ({ item }) => {
               marginVertical={5}
               alignSelf="center"
             />
-        </SkeletonPlaceholder>
-        )}
-        
-         {destinationsPackages.length > 0 ? (
-          <FlatList
-              data={destinationsPackages?.slice(0, packagesCount)}
-              keyExtractor={(item, index) => item.id?.toString() || index.toString()}
-              numColumns={2}
-              columnWrapperStyle={styles.multiCenterColumnWrapper}
-              contentContainerStyle={styles.multiCenterContentContainer}
-              showsVerticalScrollIndicator={false}
-              scrollEnabled={false}
-              initialNumToRender={4}
-              maxToRenderPerBatch={4}
-              windowSize={5}
-              removeClippedSubviews={true}
-              renderItem={({ item }) => (
-              <TouchableOpacity
-                style={styles.cardMulti}
-                onPress={() => navigation.navigate('PakageDetails', { packageSlug: item.slug })}>
-                  <ImageBackground
-                    source={{ uri: item.main_image || 'https://via.placeholder.com/300x200?text=No+Image' }}
-                    style={styles.cardImageCard}
-                    imageStyle={styles.imageStyle}>
-                  <View style={styles.pill}>
-                    <Image
-                      source={require('../assets/images/flag.png')}
-                      style={styles.flagIcon}
-                    />
-                    <Text style={styles.daysText}>{item.duration || '7 Nights'}</Text>
-                  </View>
-                </ImageBackground>
+  </SkeletonPlaceholder>
+    )} 
+    
+    {destinationsPackages.length > 0 ? (
+      <FlatList
+        data={destinationsPackages?.slice(0, packagesCount)}
+        keyExtractor={(item, index) => item.id?.toString() || index.toString()}
+        numColumns={2}
+        columnWrapperStyle={styles.multiCenterColumnWrapper}
+        contentContainerStyle={styles.multiCenterContentContainer}
+        showsVerticalScrollIndicator={false}
+        scrollEnabled={false}
+        initialNumToRender={4}
+        maxToRenderPerBatch={4}
+        windowSize={5}
+        removeClippedSubviews={true}
+        renderItem={({ item }) => (
+        <TouchableOpacity
+         style={styles.cardMulti}
+        onPress={() => navigation.navigate('PakageDetails', { packageSlug: item.slug })}>
+    <View style={styles.cardwrapper}>
+   <ImageBackground
+    source={{ uri: item.main_image || 'https://via.placeholder.com/300x200?text=No+Image' }}
+   style={styles.cardImageCard}
+   imageStyle={styles.imageStyle}>
+   <View style={styles.pill}>
+    <Image
+     source={require('../assets/images/flag.png')}
+      style={styles.flagIcon}
+       />
+     <Text style={styles.daysText}>{item.duration || '7 Nights'}</Text>
+     </View>
+   </ImageBackground>
                 <View style={styles.cardContent}>
                   <Text style={styles.titleText} numberOfLines={4}>
                     {item.title}
@@ -270,6 +272,8 @@ const renderFamousPlacesItem = ({ item }) => {
                     <Text style={styles.rating}>⭐ {item.rating}</Text>
                   </View>
                 </View>
+                  </View>
+               
               </TouchableOpacity>
             )}
             ListFooterComponent={
@@ -300,84 +304,39 @@ const renderFamousPlacesItem = ({ item }) => {
           />
         )}
         {/* Multi-Center Deals Section */}
-        
      <CountryContent destination={destination} />
-
    {destination?.things_todos ? (
 <>
   <View style={{padding:10,marginTop:10}}>
     <ImageBackground
     source={require('../assets/images/maldivesone.png')} // Replace with your background image URL
     style={styles.bgContainer}
-    // imageStyle={styles.bgImage} // optional: for rounded corners, etc.
   />
-  
-
-
-    {/* Carousel */}
-   <FamousFoodCarousel 
-      title="" // leave empty because we already show heading above
-      data={destination?.things_todos} 
-    />
+    <Text style={styles.thingsStyle}>{`Things To Do ${destination?.name}`} </Text>
+  <FamousFoodCarousel
+  // title={`Things To Do ${destination?.name}`} 
+  data={destination?.things_todos}
+/>
   </View>
 </>
-  
 ) : null} 
-
-
-   
-     {destination?.places ? (
-      <>
-           {destination?.famous_places_content && (
-            <View   style={{paddingHorizontal:20}}>
-          <RenderHtml
-        
-            source={{
-              html: destination.famous_places_content || '',
-            }}
-            tagsStyles={baseTagStyles}
-          />
-          </View>
-            )}
-         
-            <Carousel
-             autoPlay={false}
-              autoPlayReverse={false}
-              vertical={false}
-                ref={famousPlacesCarouselRef}
-                autoPlayInterval={2000}
-                loop={true}
-                data={destination?.places}
-                height={350}
-                width={width}
-                pagingEnabled={true}
-                snapEnabled={true}
-                mode="parallax"
-                modeConfig={{
-                    parallaxScrollingScale: 0.9,
-                    parallaxScrollingOffset: 50,
-                }}
-                onProgressChange={progress}
-                onSnapToItem={(index) => setFamousPlacesCarouselIndex(index)}
-             renderItem={renderFamousPlacesItem}
-            />
-      </>
-     ): ''}
-
-
-
-
-        {/* Horizontal Image Foodsa Slider Section - Things To Do */}
-
-       {destination?.foods ? (
+ {destination?.places?.length > 0 && (
+<FamousPlacesSlider
+data={destination?.places}
+content={destination?.famous_places_content}
+ renderItem={renderFamousPlacesItem}
+ baseTagStyles={baseTagStyles}
+/>
+)}
+    {/* Horizontal Image Foodsa Slider Section - Things To Do */}
+  {destination?.foods ? (
 <>
-<View style={{ padding: 0, marginBottom: 50, position: "relative" }}>
+<View style={{ padding: 10, marginBottom: 20 }}>
   <ImageBackground
-    source={require("../assets/images/maldivesone.png")}
+    source={require("../assets/images/maldivestwo.png")}
     style={styles.bgContainerBottom}
     resizeMode="cover"
   />
-
   {/* Your content here */}
   <FamousFoodCarousel 
     title={destination?.delicious_food_content}
@@ -409,28 +368,35 @@ const styles = StyleSheet.create({
     paddingBottom: 80,
   },
   sectionWithSearchMarginSafari: {
-    paddingVertical: 20, 
+    paddingVertical: 20,
+    marginTop:20 
+  },
+  cardwrapper: {
+    position: 'relative',
   },
   bgContainer: {
     position:"absolute",
     width: width,
     opacity:0.6,
-    height: 240,
+    height: 270,
     objectFit: "cover",
-    borderRadius: 12,
+    borderRadius:8,
     overflow: 'hidden',
-    backgroundColor: '#eee', // fallback color
+    backgroundColor: '#eee', 
   },
- bgContainerBottom: {
+  thingsStyle:{marginBottom:-30,
+   marginTop:15,fontSize:18,
+   fontWeight:'800',color:colors.darkGray,
+   textAlign:"center"},
+  bgContainerBottom: {
   position: "absolute",
-   height: 240,
+   height: 270,
   left: 0,
   right: 0,
-  bottom: -50,      
+  bottom: -20,      
   width: width,
   opacity: 0.6,
-  borderBottomLeftRadius: 12,
-  borderBottomRightRadius: 12,
+ borderRadius:8,
   overflow: "hidden",
 },
   bgImage: {
@@ -479,6 +445,7 @@ const styles = StyleSheet.create({
   },
   cardMulti: {
     width: MULTI_CENTER_CARD_WIDTH,
+    // width: MULTI_CENTER_CARD_WIDTH,
     borderRadius: 10,
     backgroundColor: colors.white,
     overflow: 'hidden',
@@ -580,18 +547,20 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   loadMoreButton: {
-    backgroundColor: colors.goldTable,
+    backgroundColor: colors.black,
     paddingVertical: 12,
-    paddingHorizontal: 20,
+    paddingHorizontal: 40,
     borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
     alignSelf: 'center',
-    marginTop: 20,
-    marginBottom: 10,
+    marginVertical: 10,
   },
   loadMoreButtonText: {
-    color: 'white',
+    color: colors.white,
     fontSize: 16,
     fontWeight: 'bold',
+
   },
   basicsContainer: {
     paddingHorizontal: 15, 

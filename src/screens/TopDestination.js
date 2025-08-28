@@ -64,15 +64,18 @@ const renderDestinationCard = ({ item }) => (
   onPress={() => navigation.navigate('MaldivesPackages', { destinationId: item.id })}>
   <ImageBackground source={{ uri: item?.banner }} style={styles.cardImage} imageStyle={styles.imageStyle}>
     <View style={styles.contentContainer}>
-      <View>
-      <Text style={styles.titleText}>{item.name}</Text>
+        <Text style={styles.titleText} numberOfLines={2} ellipsizeMode="tail">
+          {item.name}
+        </Text>
+      <View style={styles.arrowRight}>
+        {/* keep infoBox independent */}
         <View style={styles.infoBox}>
           <FlagSVG width={14} height={14} style={styles.flagIcon} />
           <Text style={styles.countText}>{item.total_packages}</Text>
-            <Text style={styles.subtitle}>Tours</Text>
-          </View>
-     </View>
-     <HeartSVG width={26} height={26}  />
+          <Text style={styles.subtitle}>Tours</Text>
+        </View>
+        <HeartSVG width={26} height={26}  />
+      </View>
     </View>
   </ImageBackground>
    </TouchableOpacity>
@@ -183,7 +186,7 @@ const styles = StyleSheet.create({
   customCardDescription: { color: colors.mediumGray, fontSize: 14, lineHeight: 20, textAlign: 'justify' },
   customScrollbarTrack: { width: 4, height: '100%', backgroundColor: '#f5f6fa', borderRadius: 4, marginLeft: 5 },
   customScrollbarThumb: { width: 4, backgroundColor: '#b88a3b', borderRadius: 4, position: 'absolute', left: 0 },
-  destinationScroll: { marginTop: 10 },
+  destinationScroll: { marginTop: 10,paddingBottom:40 },
   columnWrapper: {  justifyContent: 'space-between', gap:10 },
   card: {  
     width:((width - 45) / 2),
@@ -193,19 +196,33 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor:'lightgray'
   },
-  cardImage: { flex: 1, justifyContent: 'space-between', padding: 10 },
+  cardImage: { flex: 1, justifyContent: 'space-between', },
   imageStyle: { borderRadius: 10 },
-  contentContainer: {width:"100%", flexDirection : "row", justifyContent : "space-between", alignItems: "flex-end", position: 'absolute', bottom: 8 ,left:10},
-  titleText: { fontSize: 14, fontWeight: '700', backgroundColor: colors.white, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 15 },
-  infoBox: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.white, borderRadius: 15, paddingHorizontal: 6, paddingVertical: 3, marginTop: 6 },
+  contentContainer: {
+    width:"100%",
+    position: 'absolute',
+    bottom: 8,
+    paddingInline: 10,
+  }, 
+    titleText: { fontSize: 14, fontWeight: '700', backgroundColor: colors.white, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 15 , alignSelf: 'flex-start',  // <-- key change
+  },
+  infoBox: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.white, borderRadius: 15, paddingHorizontal: 6, paddingVertical: 3, marginTop: 6, alignSelf : "flex-start" },
+  arrowRight: {flexDirection: 'row', justifyContent:"space-between", alignItems: 'center'},
   flagIcon: { marginRight: 4 },
   countText: { color: colors.red, fontSize: 13, fontWeight: '600', marginRight: 4 },
   subtitle: { color: colors.black, fontSize: 13, fontWeight: '600' },
-  // heartIcon: { position: 'absolute', right: 0,  },
   bottomBar: { flexDirection: 'row', justifyContent: 'space-evenly', padding: 12, backgroundColor: colors.white, position: 'absolute', bottom: 0, left: 0, right: 0, borderTopWidth: 1, borderTopColor: colors.lightGray },
   blueButton: { flex: 1, backgroundColor: colors.blue, paddingVertical: 15, borderRadius: 8, alignItems: 'center', flexDirection: 'row', justifyContent: 'space-evenly', margin: 3 },
   buttonText: { color: colors.white, fontWeight: 'bold' },
-  loadMoreButton: { backgroundColor: colors.black, paddingVertical: 12, paddingHorizontal: 20, borderRadius: 8, alignSelf: 'center', marginTop: 20, marginBottom: 40 },
+  loadMoreButton: {  backgroundColor: colors.black,
+    paddingVertical: 12,
+    paddingHorizontal: 60,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+    marginVertical: 10,
+ },
   loadMoreButtonText: { color: colors.white, fontSize: 16, fontWeight: 'bold' },
   skeletonRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 15 },
   skeletonCard: { width: '47%', height: 210, borderRadius: 10, marginBottom: 10 },

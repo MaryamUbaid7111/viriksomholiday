@@ -1,4 +1,3 @@
-
 import React, { useState, useRef, useMemo, useEffect } from 'react';
 import {
   View,
@@ -256,13 +255,13 @@ const timer = setInterval(() => {
   return (
     <View style={styles.container}>
       <>
-        {!isConnected ? (
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-          <NoInternetMessage />
-        </View>
-      ) : (
-        <>
-      <ScrollView contentContainerStyle={{ paddingBottom: 70 }}>
+  {!isConnected ? (
+   <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <NoInternetMessage />
+    </View>
+   ) : (
+    <>
+  <ScrollView contentContainerStyle={{ paddingBottom: 70 }}>
         {/* Header */}
         <View style={styles.cardImage}>
       <View style={styles.sliderContainer}>
@@ -443,7 +442,7 @@ const timer = setInterval(() => {
                          
                           <View style={styles.hotelHeader}>
   <View style={styles.titleContainer}>
-    <YellowLocation width={18} height={18} style={styles.locationIcon} />
+    <YellowLocation width={17} height={17} style={styles.locationIcon} />
     <Text style={styles.mainTitle}>{hotel.title}</Text>
   </View>
   <View style={styles.ratingContainer}>
@@ -473,7 +472,7 @@ const timer = setInterval(() => {
         }}
                           />
                           {/* Images */}
-                          <View style={{ height: 300, marginTop: 10 }}>
+                          <View style={{ height: 300, marginTop: 0,marginBottom:-30 }}>
                             <ScrollView
                               scrollEnabled
                               nestedScrollEnabled
@@ -505,9 +504,11 @@ const timer = setInterval(() => {
                                   <TouchableOpacity
                                     onPress={() => handleLoadMore(idx, hotel.images.length)}
                                     style={{
-                                      padding: 8,
-                                      backgroundColor: '#C28D3E',
+                                      paddingHorizontal: 30,
+                                      paddingVertical:10,
+                                      backgroundColor: 'black',
                                       borderRadius: 6,
+                                      marginBottom:20
                                     }}
                                   >
                                     <Text style={{ color: '#fff' }}>Load More</Text>
@@ -681,7 +682,8 @@ const styles = StyleSheet.create({
 },
 titleContainer: {
   flexDirection: 'row',
-  alignItems: 'center',
+ 
+  justifyContent:"flex-start"
 },
 ratingText: {
   marginLeft: 5,
@@ -699,7 +701,7 @@ hotelHeader: {
   paddingHorizontal: 5,
 },
 mainTitle: {
-  fontSize: 18,
+  fontSize: 12,
   fontWeight: '700',
   color: 'black',
 },

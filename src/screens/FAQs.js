@@ -155,8 +155,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   question: {
-    fontSize: 15,
-    fontWeight: '600',
+    fontSize: 14,
+    fontWeight: '500',
     color: colors.textDark,
     flex: 1,
     marginRight: 10,
@@ -168,8 +168,10 @@ const styles = StyleSheet.create({
   },
   answer: {
     marginTop: 10,
-    fontSize: 13,
+    fontSize: 12,
     lineHeight: 20,
     color: '#888888',
+     fontWeight: '400',
+     overflow:"hidden"
   },
 });

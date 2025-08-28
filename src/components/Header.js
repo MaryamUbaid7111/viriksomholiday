@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#fff',
     textAlign: 'center',
-    paddingRight:30
+    paddingRight:36
     // flex: 1,
   },
 });

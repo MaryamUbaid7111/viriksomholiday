@@ -36,8 +36,19 @@ const Slider = ({
         style={[styles.carouselItem, { width: SCREEN_WIDTH, height }]}
       >
        
-
-         <FastImage
+  <Image
+      source={{
+       uri:
+              item?.large ||
+              item?.image ||
+              'https://via.placeholder.com/400x200?text=No+Image',
+          priority: FastImage.priority.normal,
+          cache: FastImage.cacheControl.immutable,
+        }}
+          style={styles.carouselImage}
+        // resizeMode={FastImage.resizeMode.cover}
+      />
+         {/* <FastImage
       source={{
        uri:
               item?.large ||
@@ -48,7 +59,7 @@ const Slider = ({
         }}
           style={styles.carouselImage}
         resizeMode={FastImage.resizeMode.cover}
-      />
+      /> */}
       </TouchableOpacity>
     ),
     [height,SCREEN_WIDTH, onImagePress]

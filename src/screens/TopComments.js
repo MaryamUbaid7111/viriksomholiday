@@ -14,6 +14,8 @@ import NetInfo from '@react-native-community/netinfo';
 import NoInternetMessage from '../components/NoInternetMessage';
 import BackIcon from '../assets/images/BackIcon.svg';
 import { submitEnquiryForm, clearFormSubmission } from '../redux/slices/formSubmissionSlice';
+import GreenTick from '../assets/images/GreenTick.svg';
+import WhiteHomeModal from '../assets/images/WhiteHomeModal.svg';
 const { width } = Dimensions.get('window');
 const TopComments = ({ route, navigation }) => {
   const { postId } = route.params;
@@ -142,6 +144,11 @@ const TopComments = ({ route, navigation }) => {
       </SafeAreaView>
     );
   }
+
+    const handleModalClose = () => {
+          setModalVisible(false);
+          dispatch(clearFormSubmission());
+        };
   return (
   <View style={styles.safeArea}>
       {!isConnected ? (
@@ -179,9 +186,9 @@ const TopComments = ({ route, navigation }) => {
    source={{ html: singlePost.description }}
    tagsStyles={{
    h2: { color: colors.gold, fontWeight: 'bold', fontSize: 20, marginVertical: 10 },
-   h3: { color: colors.darkGray, fontWeight: 'bold', fontSize: 18, marginVertical: 8 },
+  //  h3: { color: colors.darkGray, fontWeight: 'bold', fontSize: 18, marginVertical: 8 },
    p: { color: colors.gray, fontSize: 14, lineHeight: 22 }, 
-   a: { color: colors.primary, textDecorationLine: 'underline' },
+    a: { color: colors.gray, textDecorationLine: 'underline' },
    img: {borderRadius:10, overflow: "hidden",  alignSelf:'center', marginVertical: 10}
   }}
           />
@@ -265,7 +272,7 @@ const TopComments = ({ route, navigation }) => {
                   {formLoading ? (
                     <ActivityIndicator color="#fff" />
                   ) : (
-                    <Text style={styles.postCommentText}>Post Comment</Text>
+                    <Text style={styles.postCommentText}>Submit</Text>
                   )}
                 </TouchableOpacity>
           </View>
@@ -273,20 +280,45 @@ const TopComments = ({ route, navigation }) => {
       </ScrollView>
       </KeyboardAvoidingView>
       <FooterTabs/>
-        <Modal
-            animationType="fade"
-            transparent={true}
-            visible={isModalVisible}
-            onRequestClose={() => setModalVisible(false)}
-          >
-            <View style={styles.centeredView}>
-              <View style={styles.modalView}>
-                <Text style={[styles.modalTitle, { color: formError ? 'red' : 'green' }]}>{modalTitle}</Text>
-                <Text style={styles.modalText}>{modalMessage}</Text>
-              
-              </View>
-            </View>
-          </Modal>
+       <SafeAreaView style={styles.Modalcontainer}>
+      <Modal
+        animationType="fade"
+        transparent={true}
+        visible={isModalVisible}
+        onRequestClose={handleModalClose}
+      >
+        <View style={styles.centeredView}>
+          <View style={styles.modalView}>
+            {/* Icon */}
+            <GreenTick height={40} width={40} style={{ marginBottom: 20 }} />
+
+            {/* Title */}
+            <Text style={styles.titleTextModal}>Thank You!</Text>
+
+            {/* Description */}
+            <Text style={styles.descriptionTextModal}>
+              Your request has been submitted successfully. We'll contact you within{' '}
+              <Text style={styles.highlightText}>24 hours</Text>. For faster assistance, call{' '}
+              <Text style={styles.phoneNumber}>0203 745 5788</Text>.
+            </Text>
+
+            {/* Button */}
+            <TouchableOpacity
+                           style={styles.buttonModal}
+                           onPress={() => {
+                             setModalVisible(false); // close modal immediately
+                             dispatch(clearFormSubmission());
+                             navigation.navigate('HomeScreen'); // navigate to Home
+                           }}
+                         >
+              <WhiteHomeModal height={16} width={16} style={{ marginRight: 8 }} />
+              <Text style={styles.buttonTextModal}>Back To Home</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+    </SafeAreaView>
+
        </>
        )}
     </View>
@@ -294,6 +326,62 @@ const TopComments = ({ route, navigation }) => {
 };
 
 const styles = StyleSheet.create({
+   
+  centeredViewModal: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0,0,0,0.5)', 
+  },
+  modalViewModal: {
+    width: '85%',
+    backgroundColor: 'white',
+    borderRadius: 12,
+    padding: 25,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.25,
+    shadowRadius: 5,
+    elevation: 5,
+  },
+  titleTextModal: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 15,
+    textAlign: 'center',
+  },
+  descriptionTextModal: {
+    fontSize: 16,
+    color: '#555',
+    textAlign: 'center',
+    lineHeight: 22,
+    marginBottom: 25,
+  },
+  highlightText: {
+    fontWeight: 'bold',
+    color: '#E6B26A',
+  },
+  phoneNumber: {
+    fontWeight: 'bold',
+    color: '#E6B26A',
+    textDecorationLine: 'underline',
+  },
+  buttonModal: {
+    flexDirection: 'row',
+    backgroundColor: '#E6B26A',
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 25,
+    alignItems: 'center',
+  },
+  buttonTextModal: {
+    color: 'white',
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
+
+
   safeArea: {
     flex: 1,
     backgroundColor: '#fff',
@@ -444,20 +532,21 @@ const styles = StyleSheet.create({
     borderColor: '#eee',
   },
   textInput: {
-    backgroundColor: '#F9F9F9',
+    backgroundColor:'#F6F6F6',
     borderRadius: 8,
     paddingHorizontal: 15,
     paddingVertical: 12,
 
-    fontSize: 14,
+    fontSize: 12,
     color: '#333',
     borderWidth: 1,
-    borderColor: '#eee',
+    borderColor:'#F6F6F6',
   },
   checkboxContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 0,
+    marginTop:15
   },
   checkbox: {
     width: 20,
@@ -540,7 +629,7 @@ const styles = StyleSheet.create({
     color: 'black',
     paddingHorizontal: 10,
     marginBottom: 5,
-    marginTop:30
+    marginTop:15
   },
 });
 

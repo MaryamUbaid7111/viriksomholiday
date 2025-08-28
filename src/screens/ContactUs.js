@@ -1,5 +1,5 @@
 
-import React, { useState,useEffect } from 'react';
+import React, { useState,useEffect,useRef } from 'react';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import {
   View,
@@ -14,17 +14,21 @@ import {
     Modal,
     Linking,
 } from 'react-native';
+ import CrossIcon from '../assets/images/CloseButton.svg';
 import Header from '../components/Header';
 import { useDispatch, useSelector } from 'react-redux';
 import { submitEnquiryForm,clearFormSubmission  } from '../redux/slices/formSubmissionSlice';
+import GreenTick from '../assets/images/GreenTick.svg';
 import colors from '../constants/colors';
 import FooterTabs from '../components/FooterTabs';
 import NetInfo from '@react-native-community/netinfo';
 import NoInternetMessage from '../components/NoInternetMessage';
+import WhiteHomeModal from '../assets/images/WhiteHomeModal.svg';
 const ContactUs = ({ navigation }) => {
  const [isModalVisible, setModalVisible] = useState(false);
 const [modalMessage, setModalMessage] = useState('');
 const [modalTitle, setModalTitle] = useState('');
+const modalTimerRef = useRef(null);
   const [firstname, setFirstname] = useState('');
   const [lastname, setLastname] = useState('');
   const [email, setEmail] = useState('');
@@ -92,13 +96,7 @@ useEffect(() => {
     setModalVisible(true);
     
     // Set a timer to automatically close the modal
-    timer = setTimeout(() => {
-      setModalVisible(false);
-      // It's important to also clear the Redux state after the modal closes
-      // so it doesn't reappear if you navigate back to this screen
-      dispatch(clearFormSubmission());
-    }, 2000); // 2 seconds
-    
+ 
     // Clear the form fields after successful submission
     setFirstname('');
     setLastname('');
@@ -116,12 +114,9 @@ useEffect(() => {
     setModalVisible(true);
     
     // Set a timer to automatically close the modal for errors too
-    timer = setTimeout(() => {
-      setModalVisible(false);
-      dispatch(clearFormSubmission());
-    }, 2000); // 2 seconds
+   
   }
-  return () => clearTimeout(timer);
+ 
   
 }, [response, error, dispatch]);
   const handleSubmit = () => {
@@ -129,7 +124,11 @@ useEffect(() => {
     const newErrors = {};
     if (!firstname.trim()) newErrors.firstname = 'First name is required.';
     if (!lastname.trim()) newErrors.lastname = 'Last name is required.';
-    if (!email.trim()) newErrors.email = 'Email is required.';
+   if (!email.trim()) {
+    newErrors.email = 'Email is required.';
+  } else if (!email.endsWith('@gmail.com')) {
+    newErrors.email = 'Only Gmail addresses are allowed.';
+  }
     if (!phone.trim()) newErrors.phone = 'Phone number is required.';
     if (!timeToCall.trim()) newErrors.timeToCall = 'Best time to call is required.';
     if (!subject.trim()) newErrors.subject = 'Subject is required.';
@@ -159,7 +158,7 @@ useEffect(() => {
       <Header title="Contact Us" showNotification={true} navigation={navigation} />
        <ScrollView contentContainerStyle={styles.scrollViewContent}>
       <View style={styles.pakageViewB}>
-        <Text style={styles.sectionTitleFoodB}>Contact US</Text>
+        {/* <Text style={styles.sectionTitleFoodB}>Contact US</Text> */}
         <Text style={styles.textStyle}>If you need personal assistance, fill the form below, we will reply back to you asap!</Text>
       </View>
         {/* Form Fields */}
@@ -265,7 +264,7 @@ useEffect(() => {
         </TouchableOpacity>
           {/* --- Popup Modal --- */}
     
-<Modal
+{/* <Modal
   animationType="fade"
   transparent={true}
   visible={isModalVisible} // Controlled by local state
@@ -277,7 +276,52 @@ useEffect(() => {
       <Text style={styles.modalText}>{modalMessage}</Text>
     </View>
   </View>
+</Modal> */}
+
+<Modal
+  animationType="fade"
+  transparent={true}
+  visible={isModalVisible}
+  onRequestClose={handleModalClose}
+>
+  <View style={styles.centeredView}>
+
+    {/* ❌ Cross fixed top-right of screen */}
+    <TouchableOpacity
+      style={styles.closeIconWrapper}
+      onPress={handleModalClose}
+    >
+      <CrossIcon height={28} width={28} />
+    </TouchableOpacity>
+
+    {/* Modal Box */}
+    <View style={styles.modalView}>
+      <GreenTick height={40} width={40} style={{ marginBottom: 20 }} />
+
+      <Text style={styles.titleTextModal}>{modalTitle || 'Thank You!'}</Text>
+
+      <Text style={styles.descriptionTextModal}>
+        {modalMessage ||
+          "Your request has been submitted successfully. We'll contact you within "}
+        <Text style={styles.highlightText}>24 hours</Text>. For faster assistance, call{' '}
+        <Text style={styles.phoneNumber}>0203 745 5788</Text>.
+      </Text>
+      <TouchableOpacity
+        style={styles.buttonModal}
+        onPress={() => {
+          setModalVisible(false);
+          dispatch(clearFormSubmission());
+          navigation.navigate('HomeScreen');
+        }}
+      >
+        <WhiteHomeModal height={16} width={16} style={{ marginRight: 8 }} />
+        <Text style={styles.buttonTextModal}>Back To Home</Text>
+      </TouchableOpacity>
+    </View>
+  </View>
 </Modal>
+
+
         {/* Contact Info Section */}
         <View style={styles.contactInfoSection}>
           <View style={styles.contactInfoHeader}>
@@ -343,13 +387,80 @@ useEffect(() => {
             </View>
           </View>
       </ScrollView>
-      <FooterTabs></FooterTabs>
+      <FooterTabs/>
         </>
        )}
     </SafeAreaView>
   );
 };
 const styles = StyleSheet.create({
+  closeIconWrapper: {
+  position: 'absolute',
+  top: 40,        // adjust for SafeArea / status bar
+  right: 20,
+  zIndex: 9999,
+  backgroundColor: 'rgba(0,0,0,0.6)',
+  padding: 8,
+  borderRadius: 20,
+},
+
+  Modalcontainer: {
+    flex: 1,
+ backfaceVisibility:'hidden'
+  },
+  centeredView: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0,0,0,0.5)', 
+  },
+  modalView: {
+    width: '85%',
+    backgroundColor: 'white',
+    borderRadius: 12,
+    padding: 25,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.25,
+    shadowRadius: 5,
+    elevation: 5,
+  },
+  titleTextModal: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 15,
+    textAlign: 'center',
+  },
+  descriptionTextModal: {
+    fontSize: 16,
+    color: '#555',
+    textAlign: 'center',
+    lineHeight: 22,
+    marginBottom: 25,
+  },
+  highlightText: {
+    fontWeight: 'bold',
+    color: '#E6B26A',
+  },
+  phoneNumber: {
+    fontWeight: 'bold',
+    color: '#E6B26A',
+    textDecorationLine: 'underline',
+  },
+  buttonModal: {
+    flexDirection: 'row',
+    backgroundColor: '#C28D3E',
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 25,
+    alignItems: 'center',
+  },
+  buttonTextModal: {
+    color: 'white',
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
     sectionTitleFoodB: {
     fontSize: 16,
     fontWeight: '600',
@@ -366,6 +477,25 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     width: '95%',
   },
+
+  checkmarkIcon: {
+    fontSize: 30,
+  },
+  titleText: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    marginBottom: 15,
+    color: '#333',
+  },
+  descriptionText: {
+    fontSize: 16,
+    textAlign: 'center',
+    marginBottom: 25,
+    lineHeight: 24,
+    color: '#555',
+  },
+
   container: {
     flex: 1,
     backgroundColor: colors.background,
@@ -401,7 +531,7 @@ const styles = StyleSheet.create({
     marginLeft: 10,
   },
   pakageViewB: {
-
+marginTop:5,
     paddingHorizontal: 5,
     textAlign: "center",
     justifyContent: "center",
@@ -536,7 +666,7 @@ contactInfoIconRed:{
   marginRight:20
 },
   contactInfoLabel: {
-    fontSize: 12,
+    fontSize: 14,
     color: colors.primaryText,
     marginBottom: 2,
      fontWeight: '500',
@@ -590,8 +720,9 @@ contactInfoIconRed:{
     borderBottomColor: colors.border,
   },
   openingHoursDay: {
-    fontSize: 14,
-    color: colors.primaryText,
+    fontSize: 12,
+    fontWeight:"400",
+    color: '#888888',
   },
   openingHoursTimeContainer: {
     backgroundColor: colors.openingHoursTimeContainerBackground,
@@ -617,47 +748,7 @@ contactInfoIconRed:{
     overflow: 'hidden', 
     borderWidth: 1,
     borderColor: colors.border},
-    centeredView: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-  },
-  modalView: {
-    margin: 20,
-    backgroundColor: 'white',
-    borderRadius: 10,
-    padding: 35,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5,
-  },
-  modalTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginBottom: 15,
-  },
-  modalText: {
-    marginBottom: 15,
-    textAlign: 'center',
-    fontSize: 16,
-    color: '#333',
-  },
-  button: {
-    borderRadius: 8,
-    padding: 10,
-    elevation: 2,
-  },
-  buttonClose: {
-    backgroundColor: colors.black,
-    width: 100,
-  },
+    
   textStyleButton: {
     color: 'white',
     fontWeight: 'bold',
@@ -666,4 +757,6 @@ contactInfoIconRed:{
 });
 
 export default ContactUs;
+
+
 

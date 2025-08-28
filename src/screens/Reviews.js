@@ -178,15 +178,17 @@ const styles = StyleSheet.create({
     paddingBottom:80
   },
   reviewCard: {
-    backgroundColor: colors.white,
+    backgroundColor: '#fff',
     borderRadius: 8,
     padding: 12,
-    marginBottom: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    overflow: 'hidden',
+    // iOS Shadow
+    shadowColor: 'hsla(240, 98%, 51%, 0.18)',
+    // shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 1,
+    shadowRadius: 15,
+    // Android Shadow
+    elevation: 10,
   },
   reviewHeader: {
     flexDirection: 'row',
@@ -236,7 +238,7 @@ const styles = StyleSheet.create({
   loadMoreButton: {
     backgroundColor: colors.black,
     paddingVertical: 12,
-    paddingHorizontal: 24,
+    paddingHorizontal: 60,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',

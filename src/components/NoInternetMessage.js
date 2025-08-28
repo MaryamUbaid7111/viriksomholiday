@@ -72,12 +72,15 @@ const NoInternetMessage = ({ showSearch = false }) => {
       </View>
     </View>
       )}
-      <EmptyState height={240} width={260} />
+      <View style={{alignItems:"center",justifyContent:"center",height:600,}}>
+         <EmptyState height={180} width={260} />
       <Text style={styles.connectionStyle}>Connection Lost</Text>
       <Text style={styles.lightText}>Please check your internet and try again.</Text>
       <TouchableOpacity style={styles.butonStyle} onPress={openWifiSettings}>
         <Text style={styles.textStyle}>Enable Wifi</Text>
       </TouchableOpacity>
+      </View>
+     
     </View>
   );
 };
@@ -89,7 +92,7 @@ const styles = StyleSheet.create({
   },
   headerBackground: {
     width: width,
-    height: width * 0.40,
+    height: width * 0.35,
     borderBottomLeftRadius: 35,
     borderBottomRightRadius: 35,
     overflow: 'hidden',
@@ -101,7 +104,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',       
     },
     logoStyle: {
-      width: width * 0.6,
+      width: width * 0.5,
       height: width * 0.3,
       resizeMode: 'contain',
     },
@@ -139,20 +142,26 @@ const styles = StyleSheet.create({
     paddingVertical: Platform.OS === 'android' ? 0 : 10,
   },
   butonStyle: {
-    backgroundColor: 'black',
-    padding: 10,
-    borderRadius: 10,
-    marginTop: 20,
+     backgroundColor: 'black',
+    paddingVertical: 12,
+    paddingHorizontal: 40,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+    marginVertical: 10,
+
   },
   textStyle: {
     color: 'white',
     fontSize: 16,
-    fontWeight: '400',
+    fontWeight: '500'
   },
   connectionStyle: {
     fontSize: 16,
     fontWeight: '500',
-    marginBottom: 5,
+    marginBottom:15
+   
   },
   lightText: {
     fontSize: 14,
