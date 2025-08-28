@@ -4,8 +4,7 @@ import {  View,  TextInput,  StyleSheet,  ScrollView,  Text,  SafeAreaView,  Tou
 import Plan from '../assets/images/plane.svg';
 import Header from '../components/Header';
 import colors from '../constants/colors';
-import { useDispatch, useSelector } from 'react-redux';
-import { submitEnquiryForm, clearFormSubmission } from '../redux/slices/formSubmissionSlice';
+import api from '../api/axios';
 import NetInfo from '@react-native-community/netinfo';
 import NoInternetMessage from '../components/NoInternetMessage';
 import DropDownPicker from 'react-native-dropdown-picker';
@@ -13,6 +12,7 @@ import FooterTabs from '../components/FooterTabs';
 import GreenTick from '../assets/images/GreenTick.svg';
 import WhiteHomeModal from '../assets/images/WhiteHomeModal.svg';
  import CrossIcon from '../assets/images/CloseButton.svg'; // import your cross icon
+import { useIsFocused } from '@react-navigation/native';
  const airportOptions =  [
   'Any London',
   'London Heathrow',
@@ -61,52 +61,27 @@ const [airportItems, setAirportItems] = useState(
   const [isModalVisibleInquire, setModalVisibleInquire] = useState(false);
   const [modalMessage, setModalMessage] = useState('');
   const [modalTitle, setModalTitle] = useState('');
-  const dispatch = useDispatch();
-  const { loading, error, response } = useSelector(state => state.formSubmission);
+  const hasShownModalRef = useRef(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [response, setResponse] = useState(null);
   const childOptions = ['0', '1', '2', '3', '4', '5'];
   const adultOptions = ['1', '2', '3', '4', '5', '6'];
   const priceOptions = ['£ 3000.00/pp', '£ 5000.00/pp', '£ 7000.00/pp', '£ 10000.00/pp'];
   const handleModalClose = () => {
     setModalVisibleInquire(false);
-    dispatch(clearFormSubmission());
+    hasShownModalRef.current = false;
+    setResponse(null);
+    setError(null);
   };
   
-  useEffect(() => {
-    if (response) {
-      setModalTitle('Success!');
-      setModalMessage('Your quote request has been submitted successfully.');
-      setModalVisibleInquire(true);
-      setFirstname('');
-      setLastname('');
-      setEmail('');
-      setPhone('');
-      setDepartureDate('');
-      setReturnDate('');
-      setPreferredAirline('');
-      setSelectedAirport('');
-      setSelectedChild('0');
-      setSelectedAdult('1');
-      setSelectedPrice('');
-      setComment('');
-      setErrors({});
-      setIsChecked(false);
-    
-    } else if (error) {
-      setModalTitle('Error!');
-      setModalMessage(error || 'Something went wrong. Please try again.');
-      setModalVisibleInquire(true);
-       
-       // Auto-close modal after 2 seconds on error as well
-     
-    }
-  
-  }, [response, error,dispatch]); 
   const formatDate = (date) => {
     const d = new Date(date);
     return `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString().padStart(2, '0')}`;
   };
  const [isConnected, setIsConnected] = useState(true);
     useEffect(() => {
+      hasShownModalRef.current = false;
      const unsubscribe = NetInfo.addEventListener(state => {
     setIsConnected(state.isConnected);
     });
@@ -114,7 +89,7 @@ const [airportItems, setAirportItems] = useState(
      unsubscribe();
    };
    }, []);
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const newErrors = {};
     if (!firstname.trim()) newErrors.firstname = 'First name is required.';
     if (!lastname.trim()) newErrors.lastname = 'Last name is required.';
@@ -148,7 +123,22 @@ const [airportItems, setAirportItems] = useState(
       passengers: String(totalPassengers),
       message: comment, 
     };
-    dispatch(submitEnquiryForm(payload));
+    
+    setLoading(true);
+    setError(null);
+    setResponse(null);
+    
+    try {
+      const res = await api.post('enquire_form', payload);
+      console.log('Enquiry Form Response:::::::::::::', res.data);
+      setResponse(res.data);
+      setModalVisibleInquire(true);
+    } catch (err) {
+      const errorMessage = err.response?.data?.message || err.response?.data?.error || err.message;
+      setError(errorMessage);
+    } finally {
+      setLoading(false);
+    }
   };
   
   return (
@@ -534,9 +524,13 @@ const [airportItems, setAirportItems] = useState(
       <TouchableOpacity
         style={styles.buttonModal}
         onPress={() => {
+          hasShownModalRef.current = false; 
+          setResponse(null);
+          setError(null);
           setModalVisibleInquire(false);
-          dispatch(clearFormSubmission());
-          navigation.navigate('HomeScreen');
+          setTimeout(() => {
+            navigation.navigate('HomeScreen');
+          }, 1000);
         }}
       >
         <WhiteHomeModal height={16} width={16} style={{ marginRight: 8 }} />

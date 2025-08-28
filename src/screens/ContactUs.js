@@ -16,8 +16,7 @@ import {
 } from 'react-native';
  import CrossIcon from '../assets/images/CloseButton.svg';
 import Header from '../components/Header';
-import { useDispatch, useSelector } from 'react-redux';
-import { submitEnquiryForm,clearFormSubmission  } from '../redux/slices/formSubmissionSlice';
+import api from '../api/axios';
 import GreenTick from '../assets/images/GreenTick.svg';
 import colors from '../constants/colors';
 import FooterTabs from '../components/FooterTabs';
@@ -28,6 +27,7 @@ const ContactUs = ({ navigation }) => {
  const [isModalVisible, setModalVisible] = useState(false);
 const [modalMessage, setModalMessage] = useState('');
 const [modalTitle, setModalTitle] = useState('');
+const hasShownModalRef = useRef(false);
 const modalTimerRef = useRef(null);
   const [firstname, setFirstname] = useState('');
   const [lastname, setLastname] = useState('');
@@ -55,6 +55,12 @@ const modalTimerRef = useRef(null);
   const [bestTime, setBestTime] = useState('');
   const [showTimePicker, setShowTimePicker] = useState(false);
   const [isConnected, setIsConnected] = useState(true);
+  
+  // Local state for API handling
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [response, setResponse] = useState(null);
+
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
             setIsConnected(state.isConnected);
@@ -72,8 +78,7 @@ const modalTimerRef = useRef(null);
     return `${hours}:${minutes} ${ampm}`;
   };
   const priceOptions = ['£ 3000.00/pp', '£ 5000.00/pp', '£ 7000.00/pp', '£ 10000.00/pp'];
-  const dispatch = useDispatch();
-  const { loading, error, response } = useSelector(state => state.formSubmission);
+  
   const [errors, setErrors] = useState({});
   const handleTimeChange = (event, selectedTime) => {
     setShowTimePicker(false);
@@ -86,17 +91,30 @@ const modalTimerRef = useRef(null);
   };
     const handleModalClose = () => {
     setModalVisible(false);
-    dispatch(clearFormSubmission()); 
+    hasShownModalRef.current = false;
+    // Clear local state instead of Redux
+    setResponse(null);
+    setError(null);
   };
+
+  // Clear form submission state when component unmounts
+  useEffect(() => {
+    return () => {
+      setResponse(null);
+      setError(null);
+      setLoading(false);
+    };
+  }, []);
+
 useEffect(() => {
-  let timer;
-  if (response) {
+  if (response && hasShownModalRef.current==false) {
+    hasShownModalRef.current = true;
     setModalTitle('Success!');
     setModalMessage('Your form has been submitted successfully.');
-    setModalVisible(true);
+    setTimeout(() => {
+      setModalVisible(true);
+    }, 1000);
     
-    // Set a timer to automatically close the modal
- 
     // Clear the form fields after successful submission
     setFirstname('');
     setLastname('');
@@ -108,33 +126,46 @@ useEffect(() => {
     setTimeToCall('');
     setErrors({});
 
-  } else if (error) {
+  } else if (error && hasShownModalRef.current==false) {
+    hasShownModalRef.current = true;
     setModalTitle('Error!');
     setModalMessage(error || 'Something went wrong. Please try again.');
-    setModalVisible(true);
-    
-    // Set a timer to automatically close the modal for errors too
-   
+    setTimeout(() => {
+      setModalVisible(true);
+    }, 1000);
   }
  
   
-}, [response, error, dispatch]);
-  const handleSubmit = () => {
+}, [response, error]);
+
+  // Reset flag when component mounts
+  useEffect(() => {
+    hasShownModalRef.current = false;
+  }, []);
+
+  // Email validation function
+  const validateEmail = (email) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const handleSubmit = async () => {
     // Validate fields
     const newErrors = {};
     if (!firstname.trim()) newErrors.firstname = 'First name is required.';
     if (!lastname.trim()) newErrors.lastname = 'Last name is required.';
-   if (!email.trim()) {
-    newErrors.email = 'Email is required.';
-  } else if (!email.endsWith('@gmail.com')) {
-    newErrors.email = 'Only Gmail addresses are allowed.';
-  }
+    if (!email.trim()) {
+      newErrors.email = 'Email is required.';
+    } else if (!validateEmail(email)) {
+      newErrors.email = 'Please enter a valid email address.';
+    }
     if (!phone.trim()) newErrors.phone = 'Phone number is required.';
     if (!timeToCall.trim()) newErrors.timeToCall = 'Best time to call is required.';
     if (!subject.trim()) newErrors.subject = 'Subject is required.';
     if (!message.trim()) newErrors.message = 'Message is required.';
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) return;
+
     const payload = {
       page_type: 'contact_form',
       firstname,
@@ -145,7 +176,22 @@ useEffect(() => {
       subject,
       message,
     };
-    dispatch(submitEnquiryForm(payload));
+
+    try {
+      setLoading(true);
+      setError(null);
+      setResponse(null);
+      
+      const res = await api.post('enquire_form', payload);
+      console.log('Enquiry Form Response:::::::::::::', res.data);
+      setResponse(res.data);
+    } catch (err) {
+      const errorMessage = err.response?.data?.message || err.response?.data?.error || err.message;
+      setError(errorMessage);
+      console.error('Enquiry Form Error:', errorMessage);
+    } finally {
+      setLoading(false);
+    }
   };
   return (
     <SafeAreaView style={styles.container}>
@@ -310,8 +356,14 @@ useEffect(() => {
         style={styles.buttonModal}
         onPress={() => {
           setModalVisible(false);
-          dispatch(clearFormSubmission());
-          navigation.navigate('HomeScreen');
+          // setHasShownModal(false);
+          setResponse(null);
+          setError(null);
+          hasShownModalRef.current = false;
+          setModalVisible(false);
+          setTimeout(() => {
+            navigation.navigate('HomeScreen');
+          }, 1000);
         }}
       >
         <WhiteHomeModal height={16} width={16} style={{ marginRight: 8 }} />

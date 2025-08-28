@@ -11,6 +11,9 @@ import FooterTabs from '../components/FooterTabs';
 import DropDownPicker from 'react-native-dropdown-picker';
 import GreenTick from '../assets/images/GreenTick.svg';
 import WhiteHomeModal from '../assets/images/WhiteHomeModal.svg';
+// import CrossIcon from '../assets/images/cross.svg';
+import api from '../api/axios';
+
 const priceOptions = ['£ 3000.00/pp', '£ 5000.00/pp', '£ 7000.00/pp', '£ 10000.00/pp']; 
 const airportOptions = [
   'Any London',
@@ -44,8 +47,10 @@ const SubmitEnquiry = ({ navigation }) => {
   const [passengers, setPassengers] = useState('');
   const [formErrors, setFormErrors] = useState({});
   const dispatch = useDispatch();
-  const { loading, response, error } = useSelector(state => state.formSubmission);
-  const [departureDate, setDepartureDate] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [response, setResponse] = useState(null);
+  const [error, setError] = useState(null);
+  const [departureDate, setDepartureDate] = useState('2025-08-29');
   const [showDeparturePicker, setShowDeparturePicker] = useState(false);
   const [showAirportDropdown, setShowAirportDropdown] = useState(false);
   
@@ -65,11 +70,13 @@ const SubmitEnquiry = ({ navigation }) => {
     handleInputChange('selectedAirport', airport);
     setShowAirportDropdown(false);
   };
+  
   const convertToISO = (dateStr) => {
     if (!dateStr) return ''; 
     const [dd, mm, yyyy] = dateStr.split('/');
     return `${yyyy}-${mm}-${dd}`;
   };
+
   const handleInputChange = (field, value) => {
   setFormErrors(prevErrors => ({
     ...prevErrors,
@@ -101,46 +108,9 @@ const SubmitEnquiry = ({ navigation }) => {
       break;
   }
 };
-  useEffect(() => {
-  let timer;
 
-  if (response) {
-    setModalTitle('Success!');
-    setModalMessage('Your form has been submitted successfully.');
-    setModalVisibleBeat(true);
 
-    setFullName('');
-    setEmail('');
-    setPhone('');
-    setMessage('');
-    setPassengers('');
-    setSelectedAirport('');
-    setDepartureDate('');
-    setSelectedPrice('');
-    setFormErrors({});
-
-    timer = setTimeout(() => {
-      setModalVisibleBeat(false);
-      dispatch(clearFormSubmission());
-    }, 3000);
-  } else if (error) {
-    setModalTitle('Error!');
-    setModalMessage(error || 'Something went wrong. Please try again.');
-    setModalVisibleBeat(true);
-
-    timer = setTimeout(() => {
-      setModalVisibleBeat(false);
-      dispatch(clearFormSubmission());
-    }, 2000);
-  }
-
-  // Cleanup function to clear the timer if the component unmounts or dependencies change
-  return () => {
-    if (timer) clearTimeout(timer);
-  };
-}, [response, error, dispatch]);
-
- const handleSubmit = () => {
+ const handleSubmit = async () => {
   const errors = {};
   if (!fullName.trim()) {
     errors.fullName = 'Full name is required.';
@@ -190,12 +160,23 @@ const SubmitEnquiry = ({ navigation }) => {
     passengers: passengers.toString(),
   };
 
-  if (selectedPrice) {
-    payload.quoted_price = selectedPrice.replace(/[^\d.]/g, '');
+  setLoading(true);
+
+  try {
+    const res = await api.post('enquire_form', payload);
+    setModalVisibleBeat(true);
+
+  } catch (err) {
+    const errorMessage = err.response?.data?.message || err.response?.data?.error || err.message;
+
+    setError(errorMessage);
+  } finally {
+    setLoading(false);
   }
-  dispatch(submitEnquiryForm(payload));
+
 };
   const [isConnected, setIsConnected] = useState(true);
+
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
             setIsConnected(state.isConnected);
@@ -208,6 +189,8 @@ const SubmitEnquiry = ({ navigation }) => {
         setModalVisibleBeat(false);
         dispatch(clearFormSubmission());
       };
+
+
   return (
     <View style={styles.container}>
       {!isConnected ? (
@@ -223,6 +206,9 @@ const SubmitEnquiry = ({ navigation }) => {
           keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : -50} 
         >
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
+        <Text style={[styles.label]}>Full Name</Text>
+        <Text style={[styles.label]}>Full Name</Text>
+        <Text style={[styles.label]}>Full Name</Text>
         <Text style={[styles.label]}>Full Name</Text>
         <TextInput
          style={styles.formField}
@@ -384,42 +370,49 @@ const SubmitEnquiry = ({ navigation }) => {
       </ScrollView>
       </KeyboardAvoidingView>
        <SafeAreaView style={styles.ModalcontainerM}>
-      <Modal
-        animationType="fade"
-        transparent={true}
-        visible={isModalVisibleBeat}
-        onRequestClose={handleModalClose}
+      
+      
+       <Modal
+  animationType="fade"
+  transparent={true}
+  visible={isModalVisibleBeat}
+  onRequestClose={handleModalClose}>
+  <View style={styles.centeredView}>
+    {/* ❌ Cross fixed top-right of screen */}
+    <TouchableOpacity
+      style={styles.closeIconWrapper}
+      onPress={handleModalClose}>
+      {/* <CrossIcon height={28} width={28} /> */}
+    </TouchableOpacity>
+    {/* Modal Box */}
+    <View style={styles.modalView}>
+      <GreenTick height={40} width={40} style={{ marginBottom: 20 }} />
+      <Text style={styles.titleTextModal}>{modalTitle || 'Thank You!'}</Text>
+      <Text style={styles.descriptionTextModal}>
+        {modalMessage ||
+          "Your request has been submitted successfully. We'll contact you within "}
+        <Text style={styles.highlightText}>24 hours</Text>. For faster assistance, call{' '}
+        <Text style={styles.phoneNumber}>0203 745 5788</Text>.
+      </Text>
+      <TouchableOpacity
+        style={styles.buttonModal}
+        onPress={() => {
+          setModalVisibleBeat(false);
+          setResponse(null);
+          setError(null);
+          setModalVisibleBeat(false);
+          setTimeout(() => {
+            navigation.navigate('HomeScreen');
+          }, 1000);
+        }}
       >
-        <View style={styles.centeredViewModal}>
-          <View style={styles.modalViewModal}>
-            {/* Icon */}
-            <GreenTick height={40} width={40} style={{ marginBottom: 20 }} />
+        <WhiteHomeModal height={16} width={16} style={{ marginRight: 8 }} />
+        <Text style={styles.buttonTextModal}>Back To Home</Text>
+      </TouchableOpacity>
+    </View>
+  </View>
+</Modal>
 
-            {/* Title */}
-            <Text style={styles.titleTextModal}>Thank You!</Text>
-
-            {/* Description */}
-            <Text style={styles.descriptionTextModal}>
-              Your request has been submitted successfully. We'll contact you within{' '}
-              <Text style={styles.highlightText}>24 hours</Text>. For faster assistance, call{' '}
-              <Text style={styles.phoneNumber}>0203 745 5788</Text>.
-            </Text>
-
-            {/* Button */}
-                 <TouchableOpacity
-                style={styles.buttonModal}
-                onPress={() => {
-  setModalVisibleBeat(false); 
-  dispatch(clearFormSubmission());
-  navigation.navigate('HomeScreen'); // ✅ only here
-}}
-              >
-              <WhiteHomeModal height={16} width={16} style={{ marginRight: 8 }} />
-              <Text style={styles.buttonTextModal}>Back To Home</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal>
     </SafeAreaView>
         </>
        )}

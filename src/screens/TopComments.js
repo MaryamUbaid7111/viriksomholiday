@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {  View,  Text,  StyleSheet,  ScrollView,  SafeAreaView,  Dimensions,  Image,  TextInput,  TouchableOpacity,  Platform,  ActivityIndicator,  Modal,KeyboardAvoidingView} from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import {  fetchSinglePost,  selectSinglePost,  selectBlogsLoading,} from '../redux/slices/BlogSlice';
@@ -13,11 +13,14 @@ import FooterTabs from '../components/FooterTabs';
 import NetInfo from '@react-native-community/netinfo';
 import NoInternetMessage from '../components/NoInternetMessage';
 import BackIcon from '../assets/images/BackIcon.svg';
-import { submitEnquiryForm, clearFormSubmission } from '../redux/slices/formSubmissionSlice';
+import api from '../api/axios';
 import GreenTick from '../assets/images/GreenTick.svg';
 import WhiteHomeModal from '../assets/images/WhiteHomeModal.svg';
+import CrossIcon from '../assets/images/CloseButton.svg';
+import { useIsFocused } from '@react-navigation/native';
+
 const { width } = Dimensions.get('window');
-const TopComments = ({ route, navigation }) => {
+  const TopComments = ({ route, navigation }) => {
   const { postId } = route.params;
   const dispatch = useDispatch();
   const singlePost = useSelector(selectSinglePost);
@@ -31,7 +34,11 @@ const TopComments = ({ route, navigation }) => {
   const [isModalVisible, setModalVisible] = useState(false);
   const [modalMessage, setModalMessage] = useState('');
   const [modalTitle, setModalTitle] = useState('');
-  const { loading: formLoading, response: formResponse, error: formError } = useSelector(state => state.formSubmission);
+  const [formLoading, setFormLoading] = useState(false);
+  const [formResponse, setFormResponse] = useState(null);
+  const [formError, setFormError] = useState(null);
+  const hasShownModalRef = useRef(false);
+  const focused= useIsFocused();
  const [isConnected, setIsConnected] = useState(true);
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
@@ -46,33 +53,9 @@ const TopComments = ({ route, navigation }) => {
       dispatch(fetchSinglePost(postId));
     }
   }, [dispatch, postId]);
- useEffect(() => {
-    let timer;
-    if (formResponse) {
-      setModalTitle('Success!');
-      setModalMessage('Your comment has been successfully posted!');
-      setModalVisible(true);
-      setComment('');
-      setName('');
-      setEmail('');
-      setWebsite('');
-      setSaveInfo(false);
-      setFormErrors({});
-      timer = setTimeout(() => {
-        setModalVisible(false);
-        dispatch(clearFormSubmission()); 
-      }, 3000); 
-    } else if (formError) {
-      setModalTitle('Error!');
-      setModalMessage(formError || 'Something went wrong. Please try again.');
-      setModalVisible(true);
-      timer = setTimeout(() => {
-        setModalVisible(false);
-        dispatch(clearFormSubmission());
-      }, 3000); 
-    }
-    return () => clearTimeout(timer); 
-  }, [formResponse, formError, dispatch]);
+  
+   
+  
   const handleInputChange = (field, value) => {
     setFormErrors(prevErrors => ({
       ...prevErrors,
@@ -95,7 +78,8 @@ const TopComments = ({ route, navigation }) => {
         break;
     }
   };
-  const handleSubmitComment = () => {
+  const handleSubmitComment = async () => {
+    console.log('handleSubmitComment');
     const newErrors = {};
     if (!comment.trim()) { newErrors.comment = 'Comment cannot be empty.';
     }
@@ -114,6 +98,7 @@ const TopComments = ({ route, navigation }) => {
     const nameParts = name.trim().split(' ');
     const firstName = nameParts[0] || '';
     const lastName = nameParts.slice(1).join(' ') || '';
+
     const payload = {
       "page_type": "blog_comment", 
       "firstname": firstName,
@@ -122,7 +107,22 @@ const TopComments = ({ route, navigation }) => {
       "message": comment,
        "phone": "N/A", 
     };
-    dispatch(submitEnquiryForm(payload));
+
+    setFormLoading(true);
+    try {
+
+      
+      const res = await api.post('enquire_form', payload);
+      setModalVisible(true);
+      setFormResponse(res.data);
+      setFormLoading(false);
+    } catch (err) {
+      const errorMessage = err.response?.data?.message || err.response?.data?.error || err.message;
+      setFormError(errorMessage);
+      console.error('Enquiry Form Error:', errorMessage);
+    } finally {
+      setFormLoading(false);
+    }
   };
   if (loading || !singlePost) {
     return (
@@ -146,9 +146,8 @@ const TopComments = ({ route, navigation }) => {
   }
 
     const handleModalClose = () => {
-          setModalVisible(false);
-          dispatch(clearFormSubmission());
-        };
+      closeModalSafely(setModalVisible, hasShownModalRef, null, null);
+    };
   return (
   <View style={styles.safeArea}>
       {!isConnected ? (
@@ -288,27 +287,33 @@ const TopComments = ({ route, navigation }) => {
         onRequestClose={handleModalClose}
       >
         <View style={styles.centeredView}>
+          <TouchableOpacity
+            style={styles.closeIconWrapper}
+            onPress={handleModalClose}>
+            <CrossIcon height={28} width={28} />
+          </TouchableOpacity>
           <View style={styles.modalView}>
-            {/* Icon */}
+
             <GreenTick height={40} width={40} style={{ marginBottom: 20 }} />
 
-            {/* Title */}
             <Text style={styles.titleTextModal}>Thank You!</Text>
 
-            {/* Description */}
             <Text style={styles.descriptionTextModal}>
               Your request has been submitted successfully. We'll contact you within{' '}
               <Text style={styles.highlightText}>24 hours</Text>. For faster assistance, call{' '}
               <Text style={styles.phoneNumber}>0203 745 5788</Text>.
             </Text>
 
-            {/* Button */}
             <TouchableOpacity
                            style={styles.buttonModal}
                            onPress={() => {
-                             setModalVisible(false); // close modal immediately
-                             dispatch(clearFormSubmission());
-                             navigation.navigate('HomeScreen'); // navigate to Home
+                            hasShownModalRef.current = false; 
+                            setFormResponse(null);
+                            setFormError(null);
+                            setModalVisible(false);
+                            setTimeout(() => {
+                              navigation.navigate('HomeScreen');
+                            }, 1000);
                            }}
                          >
               <WhiteHomeModal height={16} width={16} style={{ marginRight: 8 }} />
@@ -332,6 +337,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: 'rgba(0,0,0,0.5)', 
+  },
+  closeIconWrapper: {
+    position: 'absolute',
+    top: 40,        // adjust for SafeArea (iOS notch etc.)
+    right: 20,
+    zIndex: 9999,   // keep it above modal
+    backgroundColor: 'rgba(0,0,0,0.6)',
+    padding: 8,
+    borderRadius: 20,
   },
   modalViewModal: {
     width: '85%',
