@@ -78,19 +78,16 @@ export default function Specialoffer({ navigation }) {
       </SkeletonPlaceholder>
     );
   }, []);
- 
   const renderPackageItem = useCallback(
     ({ item }) => (
       <View style={styles.cardContainer}>
         <TouchableOpacity
           style={styles.card}
           onPress={() =>
-            navigation.navigate('PakageDetails', { packageSlug: item.slug })
-          }
-          activeOpacity={0.8}
-        >
+            navigation.navigate('PakageDetails', { packageSlug: item.slug }) }
+           activeOpacity={0.8} >
           <View style={styles.cardWrapper}>
-            <SpecialOfferTag style={styles.ribbonTag} />
+          
             <ImageBackground
               source={{ uri: item.main_image }}
               style={styles.cardImage}

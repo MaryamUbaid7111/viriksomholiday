@@ -55,8 +55,6 @@ const modalTimerRef = useRef(null);
   const [bestTime, setBestTime] = useState('');
   const [showTimePicker, setShowTimePicker] = useState(false);
   const [isConnected, setIsConnected] = useState(true);
-  
-  // Local state for API handling
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [response, setResponse] = useState(null);
@@ -92,12 +90,9 @@ const modalTimerRef = useRef(null);
     const handleModalClose = () => {
     setModalVisible(false);
     hasShownModalRef.current = false;
-    // Clear local state instead of Redux
     setResponse(null);
     setError(null);
   };
-
-  // Clear form submission state when component unmounts
   useEffect(() => {
     return () => {
       setResponse(null);
@@ -105,7 +100,6 @@ const modalTimerRef = useRef(null);
       setLoading(false);
     };
   }, []);
-
 useEffect(() => {
   if (response && hasShownModalRef.current==false) {
     hasShownModalRef.current = true;
@@ -114,8 +108,6 @@ useEffect(() => {
     setTimeout(() => {
       setModalVisible(true);
     }, 1000);
-    
-    // Clear the form fields after successful submission
     setFirstname('');
     setLastname('');
     setEmail('');
@@ -134,23 +126,18 @@ useEffect(() => {
       setModalVisible(true);
     }, 1000);
   }
- 
   
 }, [response, error]);
 
-  // Reset flag when component mounts
   useEffect(() => {
     hasShownModalRef.current = false;
   }, []);
-
-  // Email validation function
   const validateEmail = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
   };
 
   const handleSubmit = async () => {
-    // Validate fields
     const newErrors = {};
     if (!firstname.trim()) newErrors.firstname = 'First name is required.';
     if (!lastname.trim()) newErrors.lastname = 'Last name is required.';
@@ -159,7 +146,12 @@ useEffect(() => {
     } else if (!validateEmail(email)) {
       newErrors.email = 'Please enter a valid email address.';
     }
-    if (!phone.trim()) newErrors.phone = 'Phone number is required.';
+   if (!phone.trim()) {
+  newErrors.phone = 'Phone number is required.';
+} else if (!/^\d{11}$/.test(phone)) {
+  newErrors.phone = 'Phone number must be exactly 11 digits.';
+}
+
     if (!timeToCall.trim()) newErrors.timeToCall = 'Best time to call is required.';
     if (!subject.trim()) newErrors.subject = 'Subject is required.';
     if (!message.trim()) newErrors.message = 'Message is required.';
@@ -309,20 +301,6 @@ useEffect(() => {
           <Text style={styles.buttonText}>Submit Enquiry</Text>
         </TouchableOpacity>
           {/* --- Popup Modal --- */}
-    
-{/* <Modal
-  animationType="fade"
-  transparent={true}
-  visible={isModalVisible} // Controlled by local state
-  onRequestClose={handleModalClose}
->
-  <View style={styles.centeredView}>
-    <View style={styles.modalView}>
-      <Text style={[styles.modalTitle, { color: error ? 'red' : 'green' }]}>{modalTitle}</Text>
-      <Text style={styles.modalText}>{modalMessage}</Text>
-    </View>
-  </View>
-</Modal> */}
 
 <Modal
   animationType="fade"
@@ -344,14 +322,16 @@ useEffect(() => {
     <View style={styles.modalView}>
       <GreenTick height={40} width={40} style={{ marginBottom: 20 }} />
 
-      <Text style={styles.titleTextModal}>{modalTitle || 'Thank You!'}</Text>
-
-      <Text style={styles.descriptionTextModal}>
-        {modalMessage ||
-          "Your request has been submitted successfully. We'll contact you within "}
-        <Text style={styles.highlightText}>24 hours</Text>. For faster assistance, call{' '}
-        <Text style={styles.phoneNumber}>0203 745 5788</Text>.
-      </Text>
+    <Text style={styles.titleTextModal}>“Thank You” <Text style={{fontWeight:"400"}}>for Submitting your Request</Text></Text>
+   
+               <Text style={styles.descriptionTextModal}>
+              
+                  <> One of our vacation planner will contact you within{" "}
+                    <Text style={styles.highlightText}>24</Text> hours. For a quick process on your inquiry, you are welcome to call us at{" "}
+                    <Text style={styles.phoneNumber}>0203 745 5788</Text>. We will be happy to plan your dream holidays!{"\n\n"}
+                  </>
+               
+              </Text>
       <TouchableOpacity
         style={styles.buttonModal}
         onPress={() => {
@@ -489,7 +469,7 @@ const styles = StyleSheet.create({
     color: '#555',
     textAlign: 'center',
     lineHeight: 22,
-    marginBottom: 25,
+    marginBottom: -25,
   },
   highlightText: {
     fontWeight: 'bold',

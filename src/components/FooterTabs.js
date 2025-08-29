@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    height: 70,
+    height: 90,
     borderTopRightRadius:20,
     borderTopLeftRadius:20,
     shadowOpacity:10,
@@ -96,6 +96,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
+    marginBottom:5
   },
   iconContainerFocused: {
     backgroundColor: '#C28D3E',
@@ -108,7 +109,7 @@ const styles = StyleSheet.create({
   tabText: {
     fontSize: 12,
     color: '#333',
-    marginTop: 4,
+    marginBottom:15
   },
   tabTextFocused: {
     color: '#C28D3E',

@@ -34,7 +34,7 @@ const HolidaySection = ({ title, packages, seeAllScreen, showFullDetails = true 
               <Text style={styles.duration}>/{item.duration}</Text>
               <View style={styles.ratingView}>
                 <StarSVG width={14} height={14} style={styles.starRating} />
-                <Text style={styles.rating}>{item.rating}</Text>
+                <Text style={styles.rating}>{item.rating}.0</Text>
               </View>
             </View>
           </>

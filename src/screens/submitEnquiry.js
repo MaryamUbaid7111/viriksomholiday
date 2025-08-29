@@ -12,9 +12,7 @@ import DropDownPicker from 'react-native-dropdown-picker';
 import GreenTick from '../assets/images/GreenTick.svg';
 import WhiteHomeModal from '../assets/images/WhiteHomeModal.svg';
 import CrossIcon from '../assets/images/CloseButton.svg';
-// import CrossIcon from '../assets/images/cross.svg';
 import api from '../api/axios';
-
 const priceOptions = ['£ 3000.00/pp', '£ 5000.00/pp', '£ 7000.00/pp', '£ 10000.00/pp']; 
 const airportOptions = [
   'Any London',
@@ -33,7 +31,6 @@ const airportOptions = [
   'Belfast',
   'Cardiff',
 ];
-
 const SubmitEnquiry = ({ navigation }) => {
    const [airportOpen, setAirportOpen] = useState(false);
   const [airportValue, setAirportValue] = useState(null);
@@ -53,8 +50,7 @@ const SubmitEnquiry = ({ navigation }) => {
   const [error, setError] = useState(null);
   const [departureDate, setDepartureDate] = useState('2025-08-29');
   const [showDeparturePicker, setShowDeparturePicker] = useState(false);
-  const [showAirportDropdown, setShowAirportDropdown] = useState(false);
-  
+  const [showAirportDropdown, setShowAirportDropdown] = useState(false); 
   const [selectedAirport, setSelectedAirport] = useState('');
   const [showPriceDropdown, setShowPriceDropdown] = useState(false);
   const [selectedPrice, setSelectedPrice] = useState(''); 
@@ -124,9 +120,11 @@ const validateEmail = (email) => {
     } else if (!validateEmail(email)) {
       errors.email = 'Please enter a valid email address.';
     }
-  if (!phone.trim()) {
-    errors.phone = 'Phone number is required.';
-  }
+   if (!phone.trim()) {
+  errors.phone = 'Phone number is required.';
+} else if (!/^\d{11}$/.test(phone)) {
+  errors.phone = 'Phone number must be exactly 11 digits.';
+}
   if (!selectedAirport) {
     errors.selectedAirport = 'Please select an airport.';
   }
@@ -240,8 +238,10 @@ const validateEmail = (email) => {
     const value = callback(airportValue);
     setAirportValue(value);
     setSelectedAirport(value);
-    // Correctly update the formErrors state to remove the airport error
-    setFormErrors(prevFormErrors => ({ ...prevFormErrors, selectedAirport: undefined }));
+    setFormErrors(prevFormErrors => ({
+      ...prevFormErrors,
+      selectedAirport: undefined
+    }));
   }}
   setItems={setAirportItems}
   placeholder="Select Airport"
@@ -250,10 +250,16 @@ const validateEmail = (email) => {
     height: 42,
     borderWidth: 0,
     borderColor: 'transparent',
+    zIndex: 1000, // make sure it's above other views
   }}
-  dropDownContainerStyle={[styles.dropdownList, { borderWidth: 0 }]}
+  dropDownContainerStyle={{
+    ...styles.dropdownList,
+    borderWidth: 0,
+    zIndex: 1000,
+  }}
   placeholderStyle={styles.placeholderText}
   listMode="SCROLLVIEW"
+  dropDownDirection="BOTTOM"   // ✅ force dropdown below
   maxHeight={200}
   ArrowDownIconComponent={() => (
     <Image
@@ -262,6 +268,7 @@ const validateEmail = (email) => {
     />
   )}
 />
+
 {formErrors.selectedAirport && <Text style={{ color: 'red', fontSize: 12, marginTop: 6 }}>{formErrors.selectedAirport}</Text>}  <View style={styles.row}>
   {/* Departure Date */}
   <View style={{ flex: 1, marginRight: 10 }}>

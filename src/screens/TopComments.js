@@ -53,9 +53,6 @@ const { width } = Dimensions.get('window');
       dispatch(fetchSinglePost(postId));
     }
   }, [dispatch, postId]);
-  
-   
-  
   const handleInputChange = (field, value) => {
     setFormErrors(prevErrors => ({
       ...prevErrors,
@@ -144,7 +141,6 @@ const { width } = Dimensions.get('window');
       </SafeAreaView>
     );
   }
-
     const handleModalClose = () => {
       setModalVisible(false);
       hasShownModalRef.current = false; 
@@ -170,7 +166,7 @@ const { width } = Dimensions.get('window');
        style={styles.backbutton}>
        <BackIcon style={{ width: 20, height: 20 }} />
        </TouchableOpacity>
-      <FastImage
+      <Image
        source={{ uri: singlePost.banner }}
       style={styles.fullWidthImage}
     />
@@ -179,7 +175,7 @@ const { width } = Dimensions.get('window');
       <View style={styles.titleDateSection}>
       <View style={styles.topTextView}>
        <Image style={styles.locationIcon} source={require('../assets/images/LocationIcon.png')} />
-       <Text style={styles.sectionTitle}> {singlePost.title}</Text>
+       <Text style={styles.sectionTitle}   numberOfLines={2}> {singlePost.title}</Text>
         </View>
         <Text style={styles.dateStyle}>{singlePost.publish_date} | Latest News</Text>
      </View>
@@ -187,7 +183,7 @@ const { width } = Dimensions.get('window');
    contentWidth={width - 40}
    source={{ html: singlePost.description }}
    tagsStyles={{
-   h2: { color: colors.gold, fontWeight: 'bold', fontSize: 20, marginVertical: 10 },
+   h2: { color: colors.black, fontWeight: 'bold', fontSize: 14, marginVertical: 0 },
   //  h3: { color: colors.darkGray, fontWeight: 'bold', fontSize: 18, marginVertical: 8 },
    p: { color: colors.gray, fontSize: 14, lineHeight: 22 }, 
     a: { color: colors.gray, textDecorationLine: 'underline' },
@@ -299,13 +295,16 @@ const { width } = Dimensions.get('window');
 
             <GreenTick height={40} width={40} style={{ marginBottom: 20 }} />
 
-            <Text style={styles.titleTextModal}>Thank You!</Text>
+           <Text style={styles.titleTextModal}>“Thank You” <Text style={{fontWeight:"400"}}>for Submitting your Request</Text></Text>
 
             <Text style={styles.descriptionTextModal}>
-              Your request has been submitted successfully. We'll contact you within{' '}
-              <Text style={styles.highlightText}>24 hours</Text>. For faster assistance, call{' '}
-              <Text style={styles.phoneNumber}>0203 745 5788</Text>.
-            </Text>
+           
+               <> One of our vacation planner will contact you within{" "}
+                 <Text style={styles.highlightText}>24</Text> hours. For a quick process on your inquiry, you are welcome to call us at{" "}
+                 <Text style={styles.phoneNumber}>0203 745 5788</Text>. We will be happy to plan your dream holidays!{"\n\n"}
+               </>
+            
+           </Text>
 
             <TouchableOpacity
                            style={styles.buttonModal}
@@ -343,10 +342,9 @@ const styles = StyleSheet.create({
   },
   closeIconWrapper: {
     position: 'absolute',
-    top: 40,        // adjust for SafeArea (iOS notch etc.)
+    top: 40,        
     right: 20,
-    zIndex: 9999,   // keep it above modal
-    // backgroundColor: 'rgba(0,0,0,0.6)',
+    zIndex: 9999,   
     padding: 8,
     borderRadius: 20,
   },
@@ -373,7 +371,7 @@ const styles = StyleSheet.create({
     color: '#555',
     textAlign: 'center',
     lineHeight: 22,
-    marginBottom: 25,
+    marginBottom: -25,
   },
   highlightText: {
     fontWeight: 'bold',
@@ -386,10 +384,10 @@ const styles = StyleSheet.create({
   },
   buttonModal: {
     flexDirection: 'row',
-    backgroundColor: '#E6B26A',
+    backgroundColor: '#C28D3E',
     borderRadius: 12,
     paddingVertical: 12,
-    paddingHorizontal: 25,
+    paddingHorizontal: 80,
     alignItems: 'center',
   },
   buttonTextModal: {
@@ -397,7 +395,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     fontSize: 16,
   },
-
 
   safeArea: {
     flex: 1,
@@ -437,13 +434,15 @@ const styles = StyleSheet.create({
   locationIcon: {
     width: 20,
     height: 20,
-    marginBottom: 20 ,
+    marginBottom: 0 ,
 
   },
   sectionTitle: {
     fontSize: 16,
     fontWeight: '600',
     color: colors.black,
+    paddingHorizontal:10,
+    justifyContent:"flex-start"
   },
   viriksonHoliday: {
     flexDirection: 'row',
@@ -459,7 +458,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   titleDateSection: {
-    marginBottom: 15,
+    marginBottom: 25,
   },
   mainTitleStyle: {
     fontSize: 20,
@@ -469,9 +468,10 @@ const styles = StyleSheet.create({
   dateStyle: {
     fontSize: 10,
     color: '#888',
-    marginTop: 40, 
+    top: 40, 
     position: "absolute",
-    right: 0
+    right: 0,
+    
   },
   aboutAuthorContainer: {
     borderRadius: 10,

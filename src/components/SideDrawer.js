@@ -541,14 +541,8 @@ export default function SideDrawer({ isOpen, onClose, navigation }) {
           {/* {renderFooter()} */}
         </View>
       )}
-      // The content *behind* the drawer is where this component will be rendered.
-      // Since this component is a standalone drawer, we don't need to render anything here.
-      // In a full app, this would typically be your main screen content.
     >
-      {/* If this SideDrawer component is used as a standalone element that appears over other content
-          (e.g., within a larger `App` component that also contains your main screen),
-          you might render a transparent view here or nothing if it truly only acts as the drawer itself.
-          For now, keeping it empty as the `renderDrawerContent` handles the actual UI. */}
+     
       <View style={{ flex: 1, backgroundColor: 'transparent' }} />
     </Drawer>
   );

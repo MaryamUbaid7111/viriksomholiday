@@ -123,12 +123,10 @@ const styles = StyleSheet.create({
     paddingBottom: 80,
   },
    noInternetView: {
- flex: 1, 
- justifyContent: 'center',
-  alignItems: 'center' }, 
-
-
-  mainContent: {
+   flex: 1, 
+   justifyContent: 'center',
+   alignItems: 'center' }, 
+    mainContent: {
     paddingTop: 10,
     paddingHorizontal: 15,
   },

@@ -138,9 +138,6 @@ export default function SearchScreen({ navigation }) {
           <Text style={styles.noResultsText}>
             No packages found for "{searchKeyword}".
           </Text>
-          {/* <Text style={styles.noResultsSubText}>
-            Try a different search term.
-          </Text> */}
         </View>
       
         </>
@@ -185,9 +182,6 @@ export default function SearchScreen({ navigation }) {
           <Text style={styles.noResultsText}>
             Search packages for "{searchKeyword}".
           </Text>
-          {/* <Text style={styles.noResultsSubText}>
-            Total found packages: {searchResults.length}.
-          </Text> */}
         </View>
           </>
         )}

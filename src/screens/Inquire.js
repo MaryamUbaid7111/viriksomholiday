@@ -97,7 +97,11 @@ const [airportItems, setAirportItems] = useState(
   } else if (!email.endsWith('@gmail.com')) {
     newErrors.email = 'Only Gmail addresses are allowed.';
   }
-    if (!phone.trim()) newErrors.phone = 'Phone number is required.';
+      if (!phone.trim()) {
+  newErrors.phone = 'Phone number is required.';
+} else if (!/^\d{11}$/.test(phone)) {
+  newErrors.phone = 'Phone number must be exactly 11 digits.';
+}
     if (!departureDate.trim()) newErrors.departureDate = 'Departure date is required.';
     if (!returnDate.trim()) newErrors.returnDate = 'Return date is required.';
     if (!preferredAirline.trim()) newErrors.preferredAirline = 'Preferred Airline is required.';
@@ -274,34 +278,6 @@ const [airportItems, setAirportItems] = useState(
         />
         {errors.preferredAirline && <Text style={styles.errorText}>{errors.preferredAirline}</Text>}
       
-        {/* <TouchableOpacity onPress={() => setShowAirportDropdown(!showAirportDropdown)}>
-        <View style={styles.dropdownContainer}>
-          <TextInput
-            style={styles.dropdownInputField}
-            placeholder="Select"
-          placeholderTextColor={'gray'}
-            value={selectedAirport}
-            editable={false}
-          />
-            <Image source={require('../assets/images/downarrow.png')} style={styles.calendarIcon} />
-        </View> </TouchableOpacity>
-        {showAirportDropdown && (
-          <View style={styles.dropdownList}>
-            {airportOptions.map((airport, index) => (
-              <TouchableOpacity
-                key={index}
-                onPress={() => {
-                  setSelectedAirport(airport);
-                  setShowAirportDropdown(false);
-                  setErrors(errors => ({ ...errors, selectedAirport: undefined }));
-                }}
-                style={styles.dropdownItem}
-              >
-                <Text style={styles.dropdownItemText}>{airport}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        )} */}
         <Text style={styles.label}>Which airport would you like to fly from?</Text>
 <DropDownPicker
   open={airportOpen}
@@ -325,6 +301,7 @@ const [airportItems, setAirportItems] = useState(
   dropDownContainerStyle={[styles.dropdownList, { borderWidth: 0 }]}
   placeholderStyle={styles.placeholderText}
   listMode="SCROLLVIEW"
+    dropDownDirection="BOTTOM"
   maxHeight={200}
   ArrowDownIconComponent={() => (
     <Image

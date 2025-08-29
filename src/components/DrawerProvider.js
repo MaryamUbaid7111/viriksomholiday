@@ -290,7 +290,7 @@ const drawerStyles = StyleSheet.create({
   activeMenuItemView: { width: "90%", alignItems: 'center' },
   subItem: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 12, borderBottomWidth: 0.5, borderBottomColor: '#eee', paddingLeft: 20 },
   subItemText: { fontSize: 14, color: '#555', paddingHorizontal: 10 },
-  socialRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 20, paddingHorizontal: 6, borderTopWidth: 1, borderColor: '#eee', backgroundColor: '#fff' },
+  socialRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 40, paddingHorizontal: 10, borderTopWidth: 1, borderColor: '#eee', backgroundColor: '#fff' },
   iconButton: { padding: 8 },
   iconImg: { width: 32, height: 38, resizeMode: 'contain' },
 });

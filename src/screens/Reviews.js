@@ -134,8 +134,6 @@ if(!isConnected){
         decelerationRate="fast"
       />
     </View>
-
-    {/* Reviews Section - Scrollable */}
     <FlatList
       data={visibleComments}
       renderItem={renderReviewItem}
@@ -144,9 +142,7 @@ if(!isConnected){
       showsVerticalScrollIndicator={false}
       ListFooterComponent={renderLoadMoreButton}
     />
-
-      <FooterTabs/>
-     
+      <FooterTabs/> 
     </View>
   );
 }
@@ -178,17 +174,15 @@ const styles = StyleSheet.create({
     paddingBottom:80
   },
   reviewCard: {
-    backgroundColor: '#fff',
+    backgroundColor: '#ffffff',
     borderRadius: 8,
     padding: 12,
     overflow: 'hidden',
-    // iOS Shadow
     shadowColor: 'hsla(240, 98%, 51%, 0.18)',
-    // shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 1,
     shadowRadius: 15,
-    // Android Shadow
     elevation: 10,
+    marginBottom:10
   },
   reviewHeader: {
     flexDirection: 'row',
@@ -244,6 +238,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignSelf: 'center',
     marginVertical: 10,
+    marginBottom:20
   },
   loadMoreText: {
     color: colors.white,

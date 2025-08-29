@@ -641,11 +641,6 @@ cardMulti: {
     textAlign:'center'
   },
   sliderSection: {
-    
-    // padding:10
-    // marginTop: 20,
-    // marginBottom: 10,
-    // marginRight:10
   },
   slideItem: {
     width: (width - 40),
@@ -667,7 +662,7 @@ cardMulti: {
     width: '100%',
     height: thingsToDoConfig.HEIGHT * 0.65, 
     resizeMode: 'cover',
-    // marginLeft:50
+   
   },
   sliderContentCard: {
     padding: 15,
@@ -773,7 +768,7 @@ position: 'absolute',
   },
   textContainer: {
     padding: 10,
-  // height:250
+  
   },
   title: {
     fontSize: 16,

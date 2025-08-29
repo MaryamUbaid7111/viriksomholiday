@@ -70,7 +70,7 @@ if (loading || !allPosts) {
       <View style={styles.blogCardOther}>
         <FastImage source={{ uri: item.banner }} style={styles.blogImagee} />
         <View style={styles.blogInfo}>
-          <Text style={styles.topBlogTitle}>{item.title}</Text>
+          <Text style={styles.topBlogTitle}  numberOfLines={2} >{item.title}</Text>
           <Text style={styles.blogMetaV}  numberOfLines={4} ellipsizeMode="tail">{item.intro}</Text>
 
           <Text style={styles.blogMetaP}>{item.publish_date} | Latest Blog</Text>
@@ -219,8 +219,6 @@ const styles = StyleSheet.create({
   imageWrapper: {
     height: 180,
     overflow: 'hidden',
-    // borderTopLeftRadius: 22,
-    // borderTopRightRadius: 22,
   },
   topBlogImage: {
     width: '100%',
@@ -234,11 +232,10 @@ const styles = StyleSheet.create({
     position:"absolute"
   },
   topBlogTitle: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '500',
     marginTop: 2,
     color: colors.black,
-    lineHeight: 18,
     minHeight: 36,
   },
   blogMetaP: {
@@ -273,7 +270,6 @@ const styles = StyleSheet.create({
     marginTop:2,
     width: 130,
     height: 110,
-    // borderRadius: 5,
   },
   blogInfo: {
     flex: 1,
@@ -305,7 +301,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignSelf: 'center',
     marginVertical: 10,
-
   },
   loadMoreButtonText: {
     color: colors.white,

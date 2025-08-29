@@ -34,7 +34,6 @@ const [isConnected, setIsConnected] = useState(true);
             unsubscribe();
         };
     }, []);
-
      const renderSkeleton = () => (
       <SafeAreaView style={styles.safeArea}>
       <SkeletonPlaceholder borderRadius={4}>
@@ -65,9 +64,6 @@ const [isConnected, setIsConnected] = useState(true);
       <>
       <Header title={privacyPolicyPage?.name || 'Privacy Policy'} showNotification={true} navigation={navigation} />
       <ScrollView style={{ paddingHorizontal: 10,marginTop:10 }}>
-        {/* {privacyPolicyPage?.banner ? ( */}
-          
-       
  {privacyPolicyPage?.banner && (
         <View    style={styles.banner}>
             <Image source={{ uri: privacyPolicyPage.banner }} style={{height:"100%", width:"100%", objectFit:"fill"}} />
@@ -75,8 +71,6 @@ const [isConnected, setIsConnected] = useState(true);
         </View>
        
          )}
-
-
         <View style={styles.container}>
           {privacyPolicyPage ? (
             <>

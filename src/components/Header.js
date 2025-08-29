@@ -15,11 +15,10 @@ import NotifyIconSVG from '../assets/images/WhiteNotify.svg';
 import HeaderBackground from '../assets/images/headerbackgroundimage.webp'; 
 import BackIcon from '../assets/images/BackWhiteIcon.svg';
 import { DrawerActions } from '@react-navigation/native';
-// import SideDrawer from '../components/SideDrawer';
+
 import { useDrawer } from "./DrawerProvider";
 const Header = ({ title = '', showNotification = true, onBack }) => {
   const navigation = useNavigation();
-  // Helper to open the drawer from any screen, even if not a direct child
   const openDrawer = () => {
     const parentDrawer = navigation.getParent && navigation.getParent('ddrawer');
     if (parentDrawer) {

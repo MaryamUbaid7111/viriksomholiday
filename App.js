@@ -30,15 +30,16 @@ import TermsAndConditions from './src/screens/TermsAndConditions';
 import ContactUs from './src/screens/ContactUs';
 import Disclaimer from './src/screens/Disclaimer';
 import NoInternetMessage from './src/components/NoInternetMessage';
-import messaging from '@react-native-firebase/messaging';
 import ErrorFoundScreen from './src/screens/ErrorFoundScreen';
+import changeNavigationBarColor from "react-native-navigation-bar-color";
 
 const Stack = createNativeStackNavigator();
 export default function App() {
-  
+  useEffect(() => {
+    changeNavigationBarColor("transparent", false); 
+  }, []);
   return (
     <Provider store={store}>
-       
       <GestureHandlerRootView style={{ flex: 1 }}>
         <NavigationContainer >
           <DrawerProvider>

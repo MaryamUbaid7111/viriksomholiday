@@ -127,7 +127,6 @@ export default function Specialoffer({ navigation }) {
            <Slider images={sliders} loading={(sliderStatus === "loading")} />
           <View style={styles.customCardContainer}>
             <Text style={styles.packagesListTitle}>Special Holiday Packages for an Extra-Special Journey!</Text>
-            {/* <ScrollableHtmlContent htmlContent={singlePage.description} /> */}
           </View>
           </>
         }
