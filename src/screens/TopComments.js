@@ -222,7 +222,7 @@ const { width } = Dimensions.get('window');
               placeholderTextColor="#888"
             />
                {formErrors.comment && <Text style={styles.errorText}>{formErrors.comment}</Text>}
-            <Text style={styles.lableStyle}>Name</Text>
+            <Text style={styles.lableStyle}>Full Name</Text>
             <TextInput
               style={styles.textInput}
               placeholder="Your Full Name Here"
@@ -346,7 +346,7 @@ const styles = StyleSheet.create({
     top: 40,        // adjust for SafeArea (iOS notch etc.)
     right: 20,
     zIndex: 9999,   // keep it above modal
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    // backgroundColor: 'rgba(0,0,0,0.6)',
     padding: 8,
     borderRadius: 20,
   },

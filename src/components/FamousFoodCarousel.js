@@ -282,15 +282,12 @@ const baseTagStyles = {
     textAlign: 'center',
   },
 };
-
-// Slide item component
 const SlideItem = memo(({ item }) => {
   const plainText = stripHtmlTags(item.description || item.details);
   const initialLength = 200;
   const displayText = plainText.length > initialLength
     ? `${plainText.substring(0, initialLength)}...`
     : plainText;
-
   return (
     <View style={styles.slideItem}>
       <Image
@@ -299,12 +296,11 @@ const SlideItem = memo(({ item }) => {
       />
       <View style={styles.sliderContent}>
         <Text style={styles.sliderTitle}>{item.title}</Text>
-        <Text style={styles.descriptionText}>{displayText}</Text>
+        <Text style={styles.descriptionText}  numberOfLines={5}>{displayText}</Text>
       </View>
     </View>
   );
 });
-
 export default function FamousFoodSlider({ title = '', data = [] }) {
   if (!data.length) return null;
 
@@ -318,7 +314,6 @@ export default function FamousFoodSlider({ title = '', data = [] }) {
       sliderRef.current.goToSlide(currentIndex + 1, true);
     }
   };
-
   const goPrev = () => {
     if (sliderRef.current && currentIndex > 0) {
       sliderRef.current.goToSlide(currentIndex - 1, true);
@@ -333,7 +328,6 @@ export default function FamousFoodSlider({ title = '', data = [] }) {
           tagsStyles={baseTagStyles}
         />
       </View>
-
       <View style={styles.sliderSection}>
         <AppIntroSlider
           ref={sliderRef}
@@ -346,7 +340,6 @@ export default function FamousFoodSlider({ title = '', data = [] }) {
           horizontal
           onSlideChange={(index) => setCurrentIndex(index)}
         />
-
         {/* Left arrow */}
         <TouchableOpacity
           style={[styles.arrowButton, styles.leftArrow]}
@@ -400,9 +393,10 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 10,
   },
   sliderContent: {
+    overflow:"hidden",
     padding: 15,
     height: 160,
-    paddingBottom:0
+    paddingBottom:10
   },
   sliderTitle: {
     fontSize: 14,
@@ -417,7 +411,7 @@ const styles = StyleSheet.create({
     lineHeight: 18,
     color: colors.gray,
     textAlign: 'center',
-    paddingBottom:20
+    paddingBottom:10
    
   },
   arrowButton: {

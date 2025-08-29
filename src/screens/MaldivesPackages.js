@@ -45,6 +45,9 @@ const bannerWidth = width;
 function stripHtmlTags(html) {
   return html?.replace(/<[^>]*>?/gm, '') || '';
 }
+const CARD_MARGIN = 10;
+const CARD_WIDTH = (width - CARD_MARGIN * 3) / 2; 
+
 export default function MaldivesPackages({ navigation, route }) {
   const now = new Date();
   const carouselRef = useRef(null); 
@@ -209,10 +212,10 @@ const renderFamousPlacesItem = ({ item }) => {
             />
   </SkeletonPlaceholder>
     )}
-  {destination ? ((destination?.top_head || destination?.top_desc) ? (
+    <View style={{paddingHorizontal:"10"}}>
+        {destination ? ((destination?.top_head || destination?.top_desc) ? (
    <ScrollableHtmlContent htmlContent={destination?.top_head + destination?.top_desc} /> 
-    ):''):(
-    <SkeletonPlaceholder>
+    ):''):( <SkeletonPlaceholder>
             <SkeletonPlaceholder.Item
               width={width * 0.6}
               height={30}
@@ -228,7 +231,10 @@ const renderFamousPlacesItem = ({ item }) => {
               alignSelf="center"
             />
   </SkeletonPlaceholder>
-    )} 
+    )}
+    </View>
+
+    
     
     {destinationsPackages.length > 0 ? (
       <FlatList
@@ -244,6 +250,7 @@ const renderFamousPlacesItem = ({ item }) => {
         windowSize={5}
         removeClippedSubviews={true}
         renderItem={({ item }) => (
+           <View style={{ flex: 1, alignItems: "center" }}>
         <TouchableOpacity
          style={styles.cardMulti}
         onPress={() => navigation.navigate('PakageDetails', { packageSlug: item.slug })}>
@@ -275,6 +282,7 @@ const renderFamousPlacesItem = ({ item }) => {
                   </View>
                
               </TouchableOpacity>
+              </View>
             )}
             ListFooterComponent={
               packagesCount < destinationsPackages.length && (
@@ -346,12 +354,14 @@ content={destination?.famous_places_content}
 </>
   
 ) : null} 
- 
-   {destination?.things_todo_content ? (
+  <View style={{paddingHorizontal:"10"}}>
+       {destination?.things_todo_content ? (
         <View style={styles.sectionWithSearchMarginSafari}>
             <ScrollableHtmlContent  htmlContent={destination?.things_todo_content } />
           </View>
    ):''} 
+  </View>
+
       </ScrollView> 
       <QuoteFooter />
       </>
@@ -443,22 +453,20 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginBottom: MULTI_CENTER_CARD_MARGIN, 
   },
-  cardMulti: {
-    width: MULTI_CENTER_CARD_WIDTH,
-    // width: MULTI_CENTER_CARD_WIDTH,
-    borderRadius: 10,
-    backgroundColor: colors.white,
-    overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 3.84,
-    elevation: 5,
-    marginRight:8
-  },
+cardMulti: {
+  width: CARD_WIDTH,
+  borderRadius: 10,
+  backgroundColor: colors.white,
+  overflow: 'hidden',
+  shadowColor: '#000',
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.1,
+  shadowRadius: 3.84,
+  elevation: 5,
+  margin: CARD_MARGIN / 2,   // balanced margin
+},
+
+
   card: {
     width: MULTI_CENTER_CARD_WIDTH,
     height: MULTI_CENTER_CARD_HEIGHT,

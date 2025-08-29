@@ -138,9 +138,9 @@ export default function SearchScreen({ navigation }) {
           <Text style={styles.noResultsText}>
             No packages found for "{searchKeyword}".
           </Text>
-          <Text style={styles.noResultsSubText}>
+          {/* <Text style={styles.noResultsSubText}>
             Try a different search term.
-          </Text>
+          </Text> */}
         </View>
       
         </>
@@ -159,7 +159,25 @@ export default function SearchScreen({ navigation }) {
       );
     }
     return (
-      <FlatList
+      <>
+  <View style={styles.searchBarAbsoluteContainer}>
+      <View style={styles.searchBarContainer}>
+      <Image source={require('../assets/images/search.png')} style={styles.searchIcon} />
+      <TextInput
+                      placeholder="Search Countries, Cities, Places..."
+                      placeholderTextColor="#999"
+                      style={styles.searchBar}
+                      value={keyword}
+                      onChangeText={setKeyword}
+                      returnKeyType="search"
+                      onSubmitEditing={handleSearch}
+                    />
+                    <TouchableOpacity style={styles.searchButton} onPress={handleSearch}>
+                      <Text style={styles.searchButtonText}>Search</Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+        <FlatList
         data={searchResults.slice(0, visibleCount)}
         ListHeaderComponent={(
           <>
@@ -167,9 +185,9 @@ export default function SearchScreen({ navigation }) {
           <Text style={styles.noResultsText}>
             Search packages for "{searchKeyword}".
           </Text>
-          <Text style={styles.noResultsSubText}>
+          {/* <Text style={styles.noResultsSubText}>
             Total found packages: {searchResults.length}.
-          </Text>
+          </Text> */}
         </View>
           </>
         )}
@@ -183,6 +201,8 @@ export default function SearchScreen({ navigation }) {
         showsVerticalScrollIndicator={false}
         ListFooterComponent={renderFooter}
       />
+      </>
+    
     );
   }; 
   return (
@@ -195,7 +215,7 @@ export default function SearchScreen({ navigation }) {
         <>
     <View style={styles.maincontainer}>
       <Header
-        title="Search Packages"
+        title="Search Results"
         showNotification
         navigation={navigation}
       />
@@ -215,7 +235,8 @@ const styles = StyleSheet.create({
   centeredContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-  marginTop:20,
+  marginTop:10,
+  marginBottom:10,
   gap:10,
   },
   loadingText: {
@@ -321,7 +342,7 @@ const styles = StyleSheet.create({
     marginBottom: 40,
     alignSelf: 'center',
     paddingVertical: 10,
-    paddingHorizontal: 25,
+    paddingHorizontal: 60,
     backgroundColor: colors.black,
     borderRadius: 10,
   },
@@ -331,7 +352,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   searchBarAbsoluteContainer: {
-    paddingHorizontal:10
+    paddingHorizontal:10,
+    paddingVertical:10
   },
   searchBarContainer: {
     backgroundColor: '#fff',
@@ -355,7 +377,7 @@ const styles = StyleSheet.create({
   },
   searchBar: {
     flex: 1,
-    fontSize: 14,
+    fontSize: 12,
     color: '#333',
     paddingVertical: Platform.OS === 'android' ? 0 : 10,
   },

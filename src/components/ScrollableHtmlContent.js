@@ -76,8 +76,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     height: 200, 
     alignSelf: 'center',
-    width: '98%',
-    padding: 10,
+    width: '100%',
+    padding: 2,
   },
   customScrollArea: {
     flex: 1,

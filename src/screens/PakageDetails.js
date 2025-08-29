@@ -1,14 +1,5 @@
 import React, { useState, useRef, useMemo, useEffect } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  Image,
-  TouchableOpacity,
-  ScrollView,
-  Dimensions,
-  ImageBackground,
-  FlatList,
+import {View,Text, StyleSheet,  Image,  TouchableOpacity,  ScrollView,  Dimensions,  ImageBackground,  FlatList,
   StatusBar,
   Linking,
   useWindowDimensions
@@ -698,18 +689,18 @@ locationIcon: {
 hotelHeader: {
   flexDirection: 'row',
   justifyContent: 'space-between',
-  paddingHorizontal: 5,
+  paddingHorizontal: 3,
 },
 mainTitle: {
   fontSize: 12,
   fontWeight: '700',
   color: 'black',
 },
-  flightView: {
-    flexDirection: 'row',
-    justifyContent: 'space-evenly',
-    paddingHorizontal: 10,
-    marginTop: 5,
+ flightView: {
+ flexDirection: 'row',
+ justifyContent: 'space-evenly',
+ paddingHorizontal: 10,
+marginTop: 5,
   },
   flightViewSTour: {
     flexDirection: 'row',
@@ -808,8 +799,6 @@ mainTitle: {
     marginLeft: -4,
     padding: 4
   },
-
-
   daysView: {
     flexDirection: "row"
   },

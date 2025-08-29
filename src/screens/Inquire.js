@@ -509,18 +509,23 @@ const [airportItems, setAirportItems] = useState(
     <TouchableOpacity
       style={styles.closeIconWrapper}
       onPress={handleModalClose}>
-      <CrossIcon height={28} width={28} />
+      <CrossIcon height={32} width={32} />
     </TouchableOpacity>
     {/* Modal Box */}
     <View style={styles.modalView}>
-      <GreenTick height={40} width={40} style={{ marginBottom: 20 }} />
-      <Text style={styles.titleTextModal}>{modalTitle || 'Thank You!'}</Text>
-      <Text style={styles.descriptionTextModal}>
-        {modalMessage ||
-          "Your request has been submitted successfully. We'll contact you within "}
-        <Text style={styles.highlightText}>24 hours</Text>. For faster assistance, call{' '}
-        <Text style={styles.phoneNumber}>0203 745 5788</Text>.
-      </Text>
+      <GreenTick height={42} width={42} style={{ marginBottom: 20 }} />
+      <Text style={styles.titleTextModal}>“Thank You” <Text style={{fontWeight:"400"}}>for Submitting your Request</Text></Text>
+     <Text style={styles.descriptionTextModal}>
+  {modalMessage ? (
+    modalMessage
+  ) : (
+    <> One of our vacation planner will contact you within{" "}
+      <Text style={styles.highlightText}>24</Text> hours. For a quick process on your inquiry, you are welcome to call us at{" "}
+      <Text style={styles.phoneNumber}>0203 745 5788</Text>. We will be happy to plan your dream holidays!{"\n\n"}
+    </>
+  )}
+</Text>
+
       <TouchableOpacity
         style={styles.buttonModal}
         onPress={() => {
@@ -533,7 +538,7 @@ const [airportItems, setAirportItems] = useState(
           }, 1000);
         }}
       >
-        <WhiteHomeModal height={16} width={16} style={{ marginRight: 8 }} />
+        <WhiteHomeModal height={22} width={22} style={{ marginRight: 8 }} />
         <Text style={styles.buttonTextModal}>Back To Home</Text>
       </TouchableOpacity>
     </View>
@@ -566,7 +571,7 @@ const styles = StyleSheet.create({
   top: 40,        // adjust for SafeArea (iOS notch etc.)
   right: 20,
   zIndex: 9999,   // keep it above modal
-  backgroundColor: 'rgba(0,0,0,0.6)',
+  // backgroundColor: 'rgba(0,0,0,0.6)',
   padding: 8,
   borderRadius: 20,
 },
@@ -574,12 +579,13 @@ const styles = StyleSheet.create({
     width: '85%',
     backgroundColor: 'white',
     borderRadius: 12,
-    padding: 25,
+    padding: 20,
     alignItems: 'center',
     shadowColor: '#000',
     shadowOpacity: 0.25,
     shadowRadius: 5,
     elevation: 5,
+    paddingBottom: 25
   },
   titleTextModal: {
     fontSize: 20,
@@ -590,10 +596,12 @@ const styles = StyleSheet.create({
   },
   descriptionTextModal: {
     fontSize: 16,
-    color: '#555',
+    color: '#888888',
     textAlign: 'center',
     lineHeight: 22,
-    marginBottom: 25,
+    marginBottom:-20
+  
+    
   },
   highlightText: {
     fontWeight: 'bold',
@@ -609,7 +617,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#C28D3E',
     borderRadius: 12,
     paddingVertical: 12,
-    paddingHorizontal: 25,
+    paddingHorizontal: 80,
     alignItems: 'center',
   },
   buttonTextModal: {

@@ -451,7 +451,7 @@ const styles = StyleSheet.create({
   top: 40,        // adjust for SafeArea / status bar
   right: 20,
   zIndex: 9999,
-  backgroundColor: 'rgba(0,0,0,0.6)',
+  // backgroundColor: 'rgba(0,0,0,0.6)',
   padding: 8,
   borderRadius: 20,
 },

@@ -11,6 +11,7 @@ import FooterTabs from '../components/FooterTabs';
 import DropDownPicker from 'react-native-dropdown-picker';
 import GreenTick from '../assets/images/GreenTick.svg';
 import WhiteHomeModal from '../assets/images/WhiteHomeModal.svg';
+import CrossIcon from '../assets/images/CloseButton.svg';
 // import CrossIcon from '../assets/images/cross.svg';
 import api from '../api/axios';
 
@@ -76,7 +77,6 @@ const SubmitEnquiry = ({ navigation }) => {
     const [dd, mm, yyyy] = dateStr.split('/');
     return `${yyyy}-${mm}-${dd}`;
   };
-
   const handleInputChange = (field, value) => {
   setFormErrors(prevErrors => ({
     ...prevErrors,
@@ -108,8 +108,10 @@ const SubmitEnquiry = ({ navigation }) => {
       break;
   }
 };
-
-
+const validateEmail = (email) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
  const handleSubmit = async () => {
   const errors = {};
   if (!fullName.trim()) {
@@ -117,9 +119,11 @@ const SubmitEnquiry = ({ navigation }) => {
   } else if (fullName.trim().split(' ').length < 2) {
     errors.fullName = 'Please enter both first and last name. (Herry Potter)';
   }
-  if (!email.trim()) {
-    errors.email = 'Email is required.';
-  }
+ if (!email.trim()) {
+      errors.email = 'Email is required.';
+    } else if (!validateEmail(email)) {
+      errors.email = 'Please enter a valid email address.';
+    }
   if (!phone.trim()) {
     errors.phone = 'Phone number is required.';
   }
@@ -137,7 +141,6 @@ const SubmitEnquiry = ({ navigation }) => {
   if (!message.trim()) {
     errors.message = 'Please enter a short message.';
   }
-
   if (Object.keys(errors).length > 0) {
     setFormErrors(errors);
     return;
@@ -159,24 +162,18 @@ const SubmitEnquiry = ({ navigation }) => {
     return_date: '',
     passengers: passengers.toString(),
   };
-
   setLoading(true);
-
   try {
     const res = await api.post('enquire_form', payload);
     setModalVisibleBeat(true);
-
   } catch (err) {
     const errorMessage = err.response?.data?.message || err.response?.data?.error || err.message;
-
     setError(errorMessage);
   } finally {
     setLoading(false);
   }
-
 };
   const [isConnected, setIsConnected] = useState(true);
-
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
             setIsConnected(state.isConnected);
@@ -189,8 +186,6 @@ const SubmitEnquiry = ({ navigation }) => {
         setModalVisibleBeat(false);
         dispatch(clearFormSubmission());
       };
-
-
   return (
     <View style={styles.container}>
       {!isConnected ? (
@@ -206,9 +201,6 @@ const SubmitEnquiry = ({ navigation }) => {
           keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : -50} 
         >
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
-        <Text style={[styles.label]}>Full Name</Text>
-        <Text style={[styles.label]}>Full Name</Text>
-        <Text style={[styles.label]}>Full Name</Text>
         <Text style={[styles.label]}>Full Name</Text>
         <TextInput
          style={styles.formField}
@@ -382,7 +374,7 @@ const SubmitEnquiry = ({ navigation }) => {
     <TouchableOpacity
       style={styles.closeIconWrapper}
       onPress={handleModalClose}>
-      {/* <CrossIcon height={28} width={28} /> */}
+      <CrossIcon height={28} width={28} />
     </TouchableOpacity>
     {/* Modal Box */}
     <View style={styles.modalView}>
@@ -441,6 +433,15 @@ const styles = StyleSheet.create({
     marginBottom: 15,
     textAlign: 'center',
   },
+   closeIconWrapper: {
+    position: 'absolute',
+    top: 40,        
+    right: 20,
+    zIndex: 9999,   
+    // backgroundColor: 'rgba(0,0,0,0.6)',
+    padding: 8,
+    borderRadius: 20,
+  },
   descriptionTextModal: {
     fontSize: 16,
     color: '#555',
@@ -470,16 +471,12 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     fontSize: 16,
   },
-
-
-
   centeredViewModal: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: 'rgba(0,0,0,0.5)', 
   },
-
   centeredView: {
     flex: 1,
     justifyContent: 'center',
@@ -497,12 +494,11 @@ const styles = StyleSheet.create({
   },
    dropdownScrollView: {
     maxHeight: 200, 
-    flexGrow: 0,// This is the key to making it scrollable
+    flexGrow: 0,
   },
-    
   placeholderText: {
-  color: 'gray',              // 👈 same placeholder color
-  fontSize: 12,               // 👈 same font size
+  color: 'gray',              
+  fontSize: 12,               
 },
     input: {
     width: '100%',
@@ -558,7 +554,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
-    // padding: 5
   },
   logoStyl: {
     width: '50%',
@@ -577,7 +572,6 @@ const styles = StyleSheet.create({
   elevation: 5,
   maxHeight: 200, 
 },
-
   scrollViewContent: {
     padding: 10,
     paddingBottom: 70,
@@ -648,22 +642,19 @@ const styles = StyleSheet.create({
     color: '#333',
 
   },
- 
   buttonContainer: {
     backgroundColor: '#333',
     borderRadius: 8,
     paddingVertical: 15,
     alignItems: 'center',
     marginTop: 30,
-    marginBottom: 20,
-    
+    marginBottom: 20, 
   },
   buttonText: {
     color: '#fff',
     fontSize: 14,
     fontWeight: '600',
   },
-
   pakageViewB: {
     flexDirection: "row",
     paddingHorizontal: 20,
@@ -673,7 +664,6 @@ const styles = StyleSheet.create({
     width: '95%',
     marginBottom: 0
   },
-
   dropdownList: {
     backgroundColor: '#fff',
     borderRadius: 4,
@@ -681,8 +671,7 @@ const styles = StyleSheet.create({
     borderColor: '#ccc',
     marginTop: -10,
     marginBottom: 10,
-    zIndex: 1000,
-     
+    zIndex: 1000,   
     elevation: 5,
   },
   dropdownItem: {
