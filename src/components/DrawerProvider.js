@@ -36,11 +36,36 @@ export default function DrawerProvider({ children }) {
   const [activeItem, setActiveItem] = useState(null);
   const [activeName, setActiveName] = useState('');
   const [city, setCity] = useState(null);
+  const [currentScreen, setCurrentScreen] = useState('HomeScreen');
 
   const dispatch = useDispatch();
   const staticData = useSelector(selectStaticData);
   const country = useSelector(selectCountryDestinations);
   const allDestinations = useSelector(selectAllDestinations);
+
+  // Track current screen using navigation state
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('state', (e) => {
+      const currentRoute = e.data.state?.routes?.[e.data.state.index];
+      if (currentRoute?.name) {
+        setCurrentScreen(currentRoute.name);
+      }
+    });
+    return unsubscribe;
+  }, [navigation]);
+
+  // Check if a menu item is currently active
+  const isMenuItemActive = useCallback((item) => {
+    if (item.screen === currentScreen) return true;
+    
+    // Check if current screen is a destination-related screen
+    if (item.name === 'Destinations' && 
+        (currentScreen === 'MaldivesPackages' || currentScreen === 'TopDestination')) {
+      return true;
+    }
+    
+    return false;
+  }, [currentScreen]);
 
   // Social links for footer
   const socialLinks = useMemo(() =>
@@ -220,7 +245,7 @@ const renderDrawerItem = useCallback(() => {
           return (
             <TouchableOpacity
               key={item.id}
-              style={drawerStyles.menuItem}
+              style={[drawerStyles.menuItem, isMenuItemActive(item) && drawerStyles.selectedMenuItem ]}
               onPress={() => handleMenuItemPress(item)}
             >
               <View style={drawerStyles.menuItemContent}>
@@ -245,7 +270,8 @@ const renderDrawerItem = useCallback(() => {
   handleMenuItemPress,
   handleSubDestinationClick,
   renderDrawerFooter,
-  renderDrawerHeader
+  renderDrawerHeader,
+  isMenuItemActive
 ]);
 
   return (
@@ -293,4 +319,9 @@ const drawerStyles = StyleSheet.create({
   socialRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 40, paddingHorizontal: 10, borderTopWidth: 1, borderColor: '#eee', backgroundColor: '#fff' },
   iconButton: { padding: 8 },
   iconImg: { width: 32, height: 38, resizeMode: 'contain' },
+  selectedMenuItem: {
+    backgroundColor: '#2323231A', // This style is not defined in the original file, but is added by the edit hint.
+    // To make it work, it needs to be defined in the StyleSheet.create block.
+    // For now, I'm adding it as a placeholder.
+  },
 });

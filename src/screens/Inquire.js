@@ -906,16 +906,7 @@ dropdownList: {
     color: '#C28D3E',
     fontWeight: 'bold',
   },
-  // dropdownList: {
-  //   backgroundColor: '#fff',
-  //   borderRadius: 4,
-  //   borderWidth: 1,
-  //   borderColor: '#ccc',
-  //   marginTop: -10,
-  //   marginBottom: 10,
-  //   zIndex: 1000,
-  //   elevation: 5,
-  // },
+  
   dropdownItem: {
     paddingVertical: 10,
     paddingHorizontal: 15,
